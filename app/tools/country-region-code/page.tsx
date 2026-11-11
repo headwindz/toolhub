@@ -5,10 +5,11 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AlertCircle, Globe, Loader2, Search } from "lucide-react";
+import { AlertCircle, Globe, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CountryCard } from "./country-card";
 import { CountryCodeKnowledge } from "./knowledge";
+import countryData from "./countries.json";
 
 interface Country {
   name: string;
@@ -28,9 +29,7 @@ export default function CountryCodePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [codeOnly, setCodeOnly] = useState(false);
-  const [countries, setCountries] = useState<Country[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const countries: Country[] = countryData;
 
   // Debounce search query
   useEffect(() => {
@@ -40,69 +39,6 @@ export default function CountryCodePage() {
 
     return () => clearTimeout(timer);
   }, [searchQuery]);
-
-  useEffect(() => {
-    const fetchCountries = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const response = await fetch(
-          "https://restcountries.com/v3.1/all?fields=name,cca2,cca3,ccn3,idd,capital,currencies,region,languages,flag",
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch country data");
-        }
-
-        const data = await response.json();
-
-        const transformedCountries: Country[] = data
-          .map((country: any) => {
-            // Get first currency
-            const currencyCode = country.currencies
-              ? Object.keys(country.currencies)[0]
-              : "";
-            const currency = country.currencies?.[currencyCode];
-
-            // Get calling code
-            const callingCode = country.idd?.root
-              ? `${country.idd.root}${country.idd.suffixes?.[0] || ""}`
-              : "";
-
-            // Get languages
-            const languages = country.languages
-              ? Object.values(country.languages).join(", ")
-              : "N/A";
-
-            return {
-              name: country.name.common,
-              alpha2: country.cca2,
-              alpha3: country.cca3,
-              numeric: country.ccn3 || "N/A",
-              calling: callingCode,
-              capital: country.capital?.[0] || "N/A",
-              currency: currencyCode,
-              currencySymbol: currency?.symbol || "",
-              continent: country.region,
-              languages: languages,
-              flag: country.flag,
-            };
-          })
-          .sort((a: Country, b: Country) => a.name.localeCompare(b.name));
-
-        setCountries(transformedCountries);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to load countries",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCountries();
-  }, []);
 
   const filteredCountries = useMemo(() => {
     if (!debouncedQuery.trim()) return countries;
@@ -124,17 +60,6 @@ export default function CountryCodePage() {
   }, [debouncedQuery, countries, codeOnly]);
 
   const renderContent = () => {
-    if (loading) {
-      return (
-        <Card className="border-2 text-center p-12">
-          <Loader2 className="mx-auto h-12 text-primary mb-4 animate-spin w-12" />
-          <h3 className="font-semibold text-lg mb-2">Loading countries...</h3>
-          <p className="text-sm text-muted-foreground">
-            Fetching data from REST Countries API
-          </p>
-        </Card>
-      );
-    }
     return (
       <>
         <Card className="border-2 p-6">
@@ -186,6 +111,21 @@ export default function CountryCodePage() {
             </p>
           </Card>
         )}
+
+        <p className="text-xs text-muted-foreground">
+          Data:{" "}
+          <a href="https://github.com/mledoze/countries" className="underline">
+            mledoze/countries
+          </a>{" "}
+          ({" "}
+          <a
+            href="https://opendatacommons.org/licenses/odbl/1-0/"
+            className="underline"
+          >
+            ODbL 1.0
+          </a>
+          ).
+        </p>
 
         <div className="grid gap-4">
           {filteredCountries.map((country) => (
