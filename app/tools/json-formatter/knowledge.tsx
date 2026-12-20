@@ -1,5 +1,29 @@
 import { KnowledgeSection } from '@/components/knowledge-section'
 
+const example = `{
+  "user": {
+    "name": "John Doe",
+    "age": 30,
+    "email": "john@example.com",
+    "hobbies": ["reading", "coding", "hiking"],
+    "active": true
+  }
+}`
+
+const highlightedExample = example
+  .split(/("(?:\\.|[^"\\])*"|\d+|true|false|null)/g)
+  .map((token, index, parts) => {
+    if (index % 2 === 0) return token
+
+    let color = 'font-semibold text-indigo-700 dark:text-indigo-200'
+    if (token.startsWith('"')) {
+      color = parts[index + 1].trimStart().startsWith(':')
+        ? 'font-semibold text-primary'
+        : 'text-emerald-800 dark:text-emerald-200'
+    }
+    return <span key={index} className={color}>{token}</span>
+  })
+
 export function JSONKnowledge() {
   return (
     <KnowledgeSection
@@ -68,18 +92,10 @@ export function JSONKnowledge() {
           </li>
         </ul>
       </div>
-      <div className="border rounded-lg bg-muted/50 p-4">
+      <div className="min-w-0 rounded-lg border bg-muted/50 p-4">
         <h4 className="font-semibold text-base mb-2">Example JSON Structure</h4>
-        <pre className="bg-background rounded text-xs p-3 overflow-x-auto">
-          <code>{`{
-  "user": {
-    "name": "John Doe",
-    "age": 30,
-    "email": "john@example.com",
-    "hobbies": ["reading", "coding", "hiking"],
-    "active": true
-  }
-}`}</code>
+        <pre className="whitespace-pre-wrap break-words rounded-md border bg-card p-4 text-sm leading-6">
+          <code className="font-mono">{highlightedExample}</code>
         </pre>
       </div>
     </KnowledgeSection>

@@ -18,8 +18,16 @@ export default function RootLayout({
   const isTool = pathname.startsWith('/tools/')
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-palette="purple" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const palette = localStorage.getItem('toolhub-palette')
+              if (palette) document.documentElement.dataset.palette = palette
+            } catch {}`,
+          }}
+        />
         <title>Toolhub - Free Online Utility Tools</title>
         <meta
           name="description"
@@ -31,7 +39,7 @@ export default function RootLayout({
       <body className={`font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
           storageKey="toolbox-theme"
         >
