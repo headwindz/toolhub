@@ -5,6 +5,7 @@ import { ToolSwitcher } from '@/components/tools-grid'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@vercel/analytics/next'
 import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
 import type React from 'react'
 import './globals.css'
 import './website.css'
@@ -14,6 +15,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch((error) => {
+        console.error('Could not register offline support', error)
+      })
+    }
+  }, [])
+
   const pathname = usePathname()
   const isTool = pathname.startsWith('/tools/')
 
@@ -34,7 +43,7 @@ export default function RootLayout({
           content="Collection of free online utility tools for developers and creators"
         />
         <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/icon.svg" />
+        <link rel="apple-touch-icon" href="/icon-180.png" />
       </head>
       <body className={`font-sans antialiased`}>
         <ThemeProvider
