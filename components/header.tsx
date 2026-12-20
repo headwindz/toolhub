@@ -1,10 +1,75 @@
 'use client'
 
-import { Moon, Search, Sun } from 'lucide-react'
+import { Check, Moon, Palette, Search, Sun } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
+import * as Menu from '@radix-ui/react-dropdown-menu'
+
+const palettes = {
+  purple: 'Amethyst Purple',
+  sunset: 'Sunset Orange',
+  midnight: 'Midnight Blue',
+  emerald: 'Emerald & Gold',
+  sage: 'Earthy Sage & Stone',
+}
+
+function PalettePicker() {
+  const [palette, setPalette] = useState('purple')
+
+  useEffect(() => {
+    setPalette(document.documentElement.dataset.palette || 'purple')
+  }, [])
+
+  function choosePalette(value: string) {
+    document.documentElement.dataset.palette = value
+    setPalette(value)
+    try {
+      localStorage.setItem('toolhub-palette', value)
+    } catch {
+      // Keep the active palette when storage is unavailable.
+    }
+  }
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger asChild>
+        <Button variant="ghost" size="icon" className="palette-picker" aria-label="Color theme">
+          <Palette aria-hidden />
+        </Button>
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content
+          align="end"
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-60 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg"
+        >
+          <Menu.Label className="px-2.5 py-1.5 text-base font-semibold text-foreground">
+            Color theme
+          </Menu.Label>
+          <Menu.RadioGroup value={palette} onValueChange={choosePalette}>
+            {Object.entries(palettes).map(([id, label]) => (
+              <Menu.RadioItem
+                key={id}
+                value={id}
+                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm outline-none data-[highlighted]:bg-accent data-[state=checked]:font-semibold"
+              >
+                <span className="palette-swatch" data-palette={id} aria-hidden />
+                {label}
+                <Menu.ItemIndicator className="ml-auto text-primary">
+                  <Check size={16} />
+                </Menu.ItemIndicator>
+              </Menu.RadioItem>
+            ))}
+          </Menu.RadioGroup>
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu.Root>
+  )
+}
 
 type HeaderProps = {
   onSearch?: () => void
@@ -45,7 +110,7 @@ export function Header({ onSearch }: HeaderProps) {
       </Link>
       {onSearch && (
         <Button
-          className="switcher-trigger"
+          className="switcher-trigger transition-colors"
           variant="ghost"
           onClick={onSearch}
           aria-label="Search tools"
@@ -73,6 +138,7 @@ export function Header({ onSearch }: HeaderProps) {
             </svg>
           </a>
         </Button>
+        <PalettePicker />
         <div className="theme-toggle" role="group" aria-label="Theme">
           {(['light', 'dark'] as const).map((mode) => (
             <button
