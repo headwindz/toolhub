@@ -88,13 +88,12 @@ function Launcher({
   const list = useRef<HTMLDivElement>(null)
   const label = sections.find((c) => c.id === category)?.name
   const visible = searchTools(query).filter(
-    (tool) =>
-      query.trim() || category === CategoryId.All || tool.category === category
+    (tool) => category === CategoryId.All || tool.category === category
   )
   useShortcut(() => input.current?.select())
   useEffect(() => {
-    if (close) input.current?.focus()
-  }, [])
+    input.current?.focus()
+  }, [activeCategory])
   useLayoutEffect(() => {
     setQuery('')
   }, [activeCategory])
@@ -115,6 +114,7 @@ function Launcher({
     if (close) setDialogCategory(id)
     else if (location.pathname !== categoryUrl(id))
       window.history.pushState(null, '', categoryUrl(id))
+    input.current?.focus()
     setQuery('')
   }
   const panel = (
@@ -198,7 +198,7 @@ function Launcher({
               {id === CategoryId.All ? 'All tools' : name}
             </>
           )
-          const active = id === (query.trim() ? CategoryId.All : category)
+          const active = id === category
           return close ? (
             <button
               key={id}
@@ -233,7 +233,13 @@ function Launcher({
           <span>{visible.length}</span>
         </h2>
       </div>
-      <div ref={list} className="tool-results">
+      <div
+        ref={list}
+        className="tool-results"
+        onPointerMove={() => {
+          if (selected >= 0) setSelected(-1)
+        }}
+      >
         {visible.map(({ name, icon: Icon, href, description }, index) => (
           <article
             key={href}
