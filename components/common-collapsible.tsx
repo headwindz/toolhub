@@ -43,9 +43,9 @@ export function CommonCollapsible({
     if (trigger) return trigger;
     if (!title && !description) return null;
     return (
-      <div className="bg-gradient-to-r flex from-blue-500/10 to-purple-500/10 p-4 transition-colors items-center justify-between hover:from-blue-500/15 hover:to-purple-500/15">
+      <div className="flex p-4 transition-colors items-center justify-between hover:bg-muted">
         <div className="flex gap-3 items-center">
-          <BookOpen className="h-5 text-blue-600 w-5 dark:text-blue-400" />
+          <BookOpen className="h-5 text-primary w-5" />
           <div className="text-left">
             <h3 className="font-semibold">{title}</h3>
             <p className="text-xs text-muted-foreground">{description}</p>

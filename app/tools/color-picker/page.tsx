@@ -71,84 +71,99 @@ export default function ColorPickerPage() {
     setTimeout(() => setCopied(null), 2000);
   };
 
+  const hex = rgb ? "#" + color.replace(/^#/, "").toUpperCase() : "";
   const formats = [
-    { label: "HEX", value: color.toUpperCase() },
+    {
+      label: "HEX",
+      value: hex,
+    },
     { label: "RGB", value: rgb ? `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` : "" },
     { label: "HSL", value: hsl ? `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)` : "" },
   ];
 
   return (
     <ToolLayout
-      title="Color Picker"
-      description="Pick colors and generate palettes"
+      title="Color picker"
+      description="Pick a color and copy its HEX, RGB or HSL value"
       icon={Palette}
     >
       <ColorKnowledge />
-      <Card className="p-6 overflow-hidden">
-        <div
-          className="rounded-lg h-64 shadow-lg mb-6 w-full transition-colors"
-          style={{ backgroundColor: color }}
-        />
+      <div className="grid gap-5 md:grid-cols-2">
+        <Card className="gap-4 p-4 sm:p-6 overflow-hidden">
+          <div
+            className="rounded-lg h-32 md:h-44 w-full transition-colors"
+            style={{ backgroundColor: hex }}
+          />
 
-        <div className="space-y-4">
-          <div>
-            <Label htmlFor="color-picker" className="mb-2 block">
-              Pick a Color
-            </Label>
-            <Input
-              id="color-picker"
-              type="color"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              className="cursor-pointer h-12 w-full"
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="color-input" className="mb-2 block">
-              Or Enter HEX Code
-            </Label>
-            <Input
-              id="color-input"
-              type="text"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              placeholder="#8b5cf6"
-              className="font-mono"
-            />
-          </div>
-        </div>
-      </Card>
-
-      <Card className="p-6">
-        <h2 className="font-semibold text-lg mb-4">Color Formats</h2>
-        <div className="space-y-3">
-          {formats.map((format) => (
-            <div
-              key={format.label}
-              className="bg-muted rounded-lg flex p-4 gap-4 items-center justify-between"
-            >
-              <div className="flex-1">
-                <p className="font-medium text-xs text-muted-foreground mb-1">
-                  {format.label}
-                </p>
-                <p className="font-mono text-sm">{format.value}</p>
-              </div>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={() => copyToClipboard(format.value, format.label)}
-              >
-                {copied === format.label ? (
-                  <Check className="h-4 text-green-600 w-4" />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-              </Button>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="color-picker" className="mb-2 block">
+                Pick a color
+              </Label>
+              <Input
+                id="color-picker"
+                type="color"
+                value={hex || "#000000"}
+                onChange={(e) => setColor(e.target.value)}
+                className="cursor-pointer h-12 w-full"
+              />
             </div>
-          ))}
-        </div>
-      </Card>
+
+            <div>
+              <Label htmlFor="color-input" className="mb-2 block">
+                HEX code
+              </Label>
+              <Input
+                id="color-input"
+                type="text"
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
+                aria-invalid={!rgb}
+                aria-describedby={!rgb ? "hex-error" : undefined}
+                placeholder="#8b5cf6"
+                className="font-mono"
+              />
+              {!rgb && (
+                <p className="text-sm mt-2 text-destructive" id="hex-error">
+                  Enter six hex digits, such as #8b5cf6.
+                </p>
+              )}
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-4 sm:p-6">
+          <h2 className="font-semibold text-lg">Color formats</h2>
+          <div className="space-y-3">
+            {formats.map((format) => (
+              <div
+                key={format.label}
+                className="bg-muted rounded-lg flex p-4 gap-4 items-center justify-between"
+              >
+                <div className="flex-1">
+                  <p className="font-medium text-xs text-muted-foreground mb-1">
+                    {format.label}
+                  </p>
+                  <p className="font-mono text-sm">{format.value}</p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  disabled={!rgb}
+                  aria-label={`Copy ${format.label}`}
+                  onClick={() => copyToClipboard(format.value, format.label)}
+                >
+                  {copied === format.label ? (
+                    <Check className="h-4 text-green-600 w-4" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </Button>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
     </ToolLayout>
   );
 }

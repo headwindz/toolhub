@@ -10,7 +10,8 @@ type Direction = "UP" | "DOWN" | "LEFT" | "RIGHT";
 type Position = { x: number; y: number };
 
 const GRID_SIZE = 25;
-const CELL_SIZE = 26;
+const cellPosition = (index: number) => `${(index * 100) / GRID_SIZE}%`;
+const cellSize = `calc(${cellPosition(1)} - 2px)`;
 const INITIAL_SPEED = 150;
 
 export default function SnakeGamePage() {
@@ -207,8 +208,9 @@ export default function SnakeGamePage() {
             <div
               className="rounded-lg border-4 border-muted-foreground/30 relative overflow-hidden"
               style={{
-                width: GRID_SIZE * CELL_SIZE,
-                height: GRID_SIZE * CELL_SIZE,
+                width: "100%",
+                maxWidth: 650,
+                aspectRatio: "1",
                 backgroundColor: "#1a1a1a",
               }}
             >
@@ -218,7 +220,7 @@ export default function SnakeGamePage() {
                   key={`h-${i}`}
                   className="border-t border-muted-foreground/10 absolute"
                   style={{
-                    top: i * CELL_SIZE,
+                    top: cellPosition(i),
                     width: "100%",
                     height: 1,
                   }}
@@ -229,7 +231,7 @@ export default function SnakeGamePage() {
                   key={`v-${i}`}
                   className="border-l border-muted-foreground/10 absolute"
                   style={{
-                    left: i * CELL_SIZE,
+                    left: cellPosition(i),
                     height: "100%",
                     width: 1,
                   }}
@@ -242,10 +244,10 @@ export default function SnakeGamePage() {
                   key={index}
                   className="transition-all duration-75 absolute"
                   style={{
-                    left: segment.x * CELL_SIZE,
-                    top: segment.y * CELL_SIZE,
-                    width: CELL_SIZE - 2,
-                    height: CELL_SIZE - 2,
+                    left: cellPosition(segment.x),
+                    top: cellPosition(segment.y),
+                    width: cellSize,
+                    height: cellSize,
                     backgroundColor: index === 0 ? "#22c55e" : "#16a34a",
                     borderRadius: index === 0 ? "4px" : "2px",
                     border: index === 0 ? "2px solid #86efac" : "none",
@@ -257,10 +259,10 @@ export default function SnakeGamePage() {
               <div
                 className="animate-pulse absolute"
                 style={{
-                  left: food.x * CELL_SIZE,
-                  top: food.y * CELL_SIZE,
-                  width: CELL_SIZE - 2,
-                  height: CELL_SIZE - 2,
+                  left: cellPosition(food.x),
+                  top: cellPosition(food.y),
+                  width: cellSize,
+                  height: cellSize,
                   backgroundColor: "#ef4444",
                   borderRadius: "50%",
                   border: "2px solid #fca5a5",

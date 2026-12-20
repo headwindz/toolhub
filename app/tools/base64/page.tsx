@@ -1,84 +1,114 @@
 'use client'
 
-import { ToolLayout } from '@/components/tool-layout'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Code, Lock, Unlock } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { ArrowLeftRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { CopyButton } from '@/components/copy-button'
 import { Base64Knowledge } from './knowledge'
-import { ConversionCard, ConversionTab, Base64Tab } from './conversion'
+import { convertText } from './conversion'
 
 export default function Base64() {
   const [input, setInput] = useState('')
-  const [output, setOutput] = useState('')
-
-  const createConverter = (fn: (s: string) => string, errorMsg: string) => {
-    return () => {
-      try {
-        setOutput(fn(input))
-      } catch (error) {
-        setOutput(`Error: ${errorMsg}`)
-      }
-    }
-  }
-
-  const tabs: ConversionTab[] = [
-    {
-      id: Base64Tab.Encode,
-      label: 'Encode',
-      icon: Lock,
-      inputLabel: 'Text to Encode',
-      inputPlaceholder: 'Enter text to encode...',
-      buttonLabel: 'Encode to Base64',
-      resultLabel: 'Encoded Result',
-      onConvert: () => btoa(input),
-    },
-    {
-      id: Base64Tab.Decode,
-      label: 'Decode',
-      icon: Unlock,
-      inputLabel: 'Base64 to Decode',
-      inputPlaceholder: 'Enter Base64 string to decode...',
-      buttonLabel: 'Decode from Base64',
-      resultLabel: 'Decoded Result',
-      onConvert: () => atob(input),
-    },
-  ]
-
+  const [decode, setDecode] = useState(false)
+  const output = useMemo(() => convertText(input, decode), [input, decode])
+  const disabled = !input || output.error
   return (
-    <ToolLayout
-      title="Base64 Encoder/Decoder"
-      description="Encode and decode Base64 strings"
-      icon={Code}
-      badges={[{ label: 'Fast' }, { label: 'Secure' }]}
-    >
-      <Base64Knowledge />
-      <Tabs defaultValue={Base64Tab.Encode} className="space-y-6">
-        <TabsList className="w-full grid grid-cols-2">
-          {tabs.map((tab) => (
-            <TabsTrigger key={tab.id} value={tab.id} className="gap-2">
-              <tab.icon className="h-4 w-4" />
-              {tab.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-
-        {tabs.map((tab) => (
-          <TabsContent key={tab.id} value={tab.id} className="space-y-4">
-            <ConversionCard
-              tab={tab}
-              input={input}
-              output={output}
-              onInputChange={setInput}
-              onConvert={createConverter(
-                tab.onConvert,
-                tab.id === Base64Tab.Encode
-                  ? 'Invalid input for encoding'
-                  : 'Invalid Base64 string'
-              )}
+    <div className="codec mx-auto space-y-6">
+      <div>
+        <h1 className="text-4xl font-bold tracking-tight">Base64</h1>
+        <p className="mt-2 text-muted-foreground">
+          Encode and decode text in your browser.
+        </p>
+      </div>
+      <div
+        role="group"
+        aria-label="Conversion mode"
+        className="inline-flex gap-1 rounded-xl bg-muted p-1"
+      >
+        <Button
+          className="px-6"
+          variant={decode ? 'ghost' : 'default'}
+          aria-pressed={!decode}
+          onClick={() => setDecode(false)}
+        >
+          Encode
+        </Button>
+        <Button
+          className="px-6"
+          variant={decode ? 'default' : 'ghost'}
+          aria-pressed={decode}
+          onClick={() => setDecode(true)}
+        >
+          Decode
+        </Button>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <Label className="mb-2 h-8" htmlFor="source">
+            {decode ? 'Base64' : 'Plain text'}
+          </Label>
+          <Textarea
+            id="source"
+            className="min-h-36 md:min-h-56 p-4 font-mono bg-card"
+            placeholder="Type or paste here…"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            spellCheck={false}
+            aria-invalid={output.error}
+            aria-describedby={output.error ? 'conversion-error' : undefined}
+          />
+        </div>
+        <div>
+          <div className="mb-2 flex h-8 items-center justify-between">
+            <Label htmlFor="result">{decode ? 'Plain text' : 'Base64'}</Label>
+            <CopyButton
+              variant="ghost"
+              showText
+              disabled={disabled}
+              text={output.value}
             />
-          </TabsContent>
-        ))}
-      </Tabs>
-    </ToolLayout>
+          </div>
+          <Textarea
+            id="result"
+            className="min-h-36 md:min-h-56 p-4 font-mono bg-card"
+            placeholder="Result"
+            readOnly
+            value={output.error ? '' : output.value}
+          />
+        </div>
+      </div>
+      {output.error && (
+        <p
+          id="conversion-error"
+          role="status"
+          className="text-sm text-destructive"
+        >
+          {output.value}
+        </p>
+      )}
+      <div className="flex justify-between">
+        <Button
+          variant="outline"
+          disabled={disabled}
+          onClick={() => {
+            setInput(output.value)
+            setDecode(!decode)
+          }}
+        >
+          <ArrowLeftRight />
+          Swap
+        </Button>
+        <Button
+          variant="outline"
+          disabled={!input}
+          onClick={() => setInput('')}
+        >
+          Clear
+        </Button>
+      </div>
+      <Base64Knowledge />
+    </div>
   )
 }
