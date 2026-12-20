@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-  stroke="rgb(252, 213, 53)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-toolbox-icon lucide-toolbox">
-  <path d="M16 12v4" />
-  <path
-    d="M16 6a2 2 0 0 1 1.414.586l4 4A2 2 0 0 1 22 12v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 .586-1.414l4-4A2 2 0 0 1 8 6z" />
-  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-  <path d="M2 14h20" />
-  <path d="M8 12v4" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+<path fill="#fff7ed" d="M6 30 1 3q9 4 11 14l2 10Z"/>
+<path fill="#ffc5ae" d="m12 27 6-15a7 7 0 0 1 5-11l-2 6 3 3 4-1 2-6a7 7 0 0 1-6 11l-5 12Z"/>
+<g transform="rotate(-32 10 31)">
+<rect x="2" y="23" width="39" height="15" rx="7.5" fill="#ff7369"/>
+<circle cx="10" cy="30.5" r="3" fill="#32192b"/>
+<path d="M22 30.5h11" stroke="#fff1e9" stroke-linecap="round" stroke-width="3"/>
+</g></svg>
