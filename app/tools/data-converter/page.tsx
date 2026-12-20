@@ -93,8 +93,6 @@ export default function DataConverterPage() {
       icon={ArrowRightLeft}
       badges={[{ label: 'Local Processing' }, { label: 'Instant' }]}
     >
-      <DataConverterKnowledge />
-
       {/* Format Selection */}
       <Card className="p-6 mb-6">
         <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -164,9 +162,6 @@ export default function DataConverterPage() {
                   />
                   {getFormatInfo(sourceFormat).name} Input
                 </h2>
-                <p className="text-sm text-muted-foreground">
-                  Paste your {getFormatInfo(sourceFormat).name} data below
-                </p>
               </div>
               <Button
                 variant="outline"
@@ -184,7 +179,7 @@ export default function DataConverterPage() {
               placeholder={getFormatInfo(sourceFormat).example}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className={`font-mono border-2 shadow-inner text-sm min-h-[450px] transition-colors ${
+              className={`font-mono border-2 shadow-inner text-sm tool-editor transition-colors ${
                 error
                   ? 'border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/40'
                   : 'focus:border-primary'
@@ -226,9 +221,6 @@ export default function DataConverterPage() {
                 />
                 {getFormatInfo(targetFormat).name} Output
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Converted {getFormatInfo(targetFormat).name} data
-              </p>
             </div>
             <div className="flex gap-2">
               {output && (
@@ -252,7 +244,7 @@ export default function DataConverterPage() {
               placeholder={`Converted ${getFormatInfo(targetFormat).name} will appear here...`}
               value={output}
               readOnly
-              className="font-mono border-2 shadow-inner text-sm min-h-[450px] bg-muted/50"
+              className="font-mono border-2 shadow-inner text-sm tool-editor bg-muted/50"
             />
             {output && (
               <div className="mt-4 text-xs text-muted-foreground">
@@ -262,6 +254,7 @@ export default function DataConverterPage() {
           </div>
         </Card>
       </div>
+      <DataConverterKnowledge />
     </ToolLayout>
   )
 }

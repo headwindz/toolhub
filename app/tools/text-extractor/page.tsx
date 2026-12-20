@@ -140,14 +140,12 @@ export default function TextExtractorPage() {
       icon={ScanText}
       badges={[{ label: 'AI-Powered' }, { label: 'Offline' }]}
     >
-      <TextExtractorKnowledge />
-
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="border-2 overflow-hidden">
           <div className="space-y-4 p-6">
             <div>
               <Label className="font-semibold mb-2 block">Upload Image</Label>
-              <div className="border-dashed rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-[300px] p-8 transition-colors items-center justify-center hover:border-muted-foreground/50">
+              <div className="border-dashed rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-40 lg:min-h-60 p-4 transition-colors items-center justify-center hover:border-muted-foreground/50">
                 {image ? (
                   <div className="space-y-4 text-center w-full">
                     <img
@@ -222,16 +220,16 @@ export default function TextExtractorPage() {
               <Label className="font-semibold">Extracted Text</Label>
               {extractedText && <CopyButton text={extractedText} />}
             </div>
-            <div className="rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-[300px] transition-colors">
+            <div className="rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-40 lg:min-h-60 transition-colors">
               {extractedText ? (
                 <Textarea
                   value={extractedText}
                   onChange={(e) => setExtractedText(e.target.value)}
-                  className="bg-transparent font-mono border-0 text-sm min-h-[300px]"
+                  className="bg-transparent font-mono border-0 text-sm min-h-40 lg:min-h-60"
                   placeholder="Extracted text will appear here..."
                 />
               ) : (
-                <div className="flex flex-1 text-center text-muted-foreground p-8 items-center justify-center">
+                <div className="flex flex-1 text-center text-muted-foreground p-4 items-center justify-center">
                   <div>
                     <FileImage className="mx-auto h-12 mb-4 opacity-50 w-12" />
                     <p className="text-sm">
@@ -250,6 +248,7 @@ export default function TextExtractorPage() {
           </div>
         </Card>
       </div>
+      <TextExtractorKnowledge />
     </ToolLayout>
   )
 }

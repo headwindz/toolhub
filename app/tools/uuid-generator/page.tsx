@@ -41,8 +41,6 @@ export default function UUIDGeneratorPage() {
       description="Generate universally unique identifiers (UUIDs)"
       icon={Key}
     >
-      <UUIDKnowledge />
-
       <Card className="p-6">
         <div className="space-y-4">
           <div>
@@ -108,6 +106,7 @@ export default function UUIDGeneratorPage() {
           </div>
         </Card>
       )}
+      <UUIDKnowledge />
     </ToolLayout>
   );
 }

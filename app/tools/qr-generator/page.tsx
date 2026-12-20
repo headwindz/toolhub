@@ -77,8 +77,6 @@ export default function QRGeneratorPage() {
         { label: 'High quality' },
       ]}
     >
-      <QRKnowledge />
-
       <Card className="border-2 shadow-xl overflow-hidden">
         <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 px-6 py-3">
           <h2 className="font-semibold text-xl">Create Your QR Code</h2>
@@ -131,6 +129,7 @@ export default function QRGeneratorPage() {
           {!debouncedText && <Empty />}
         </div>
       </Card>
+      <QRKnowledge />
     </ToolLayout>
   )
 }

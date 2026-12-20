@@ -15,10 +15,10 @@ export default function Base64() {
   const output = useMemo(() => convertText(input, decode), [input, decode])
   const disabled = !input || output.error
   return (
-    <div className="codec mx-auto space-y-6">
+    <div className="codec mx-auto space-y-4">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight">Base64</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Base64</h1>
+        <p className="text-sm text-muted-foreground">
           Encode and decode text in your browser.
         </p>
       </div>

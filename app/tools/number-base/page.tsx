@@ -139,8 +139,6 @@ export default function NumberBaseConverterPage() {
         { label: "Multiple Bases" },
       ]}
     >
-      <NumberBaseKnowledge />
-
       <Card className="border-2 shadow-xl transition-shadow overflow-hidden hover:shadow-2xl">
         <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 p-6">
           <div className="flex items-center justify-between">
@@ -289,6 +287,7 @@ export default function NumberBaseConverterPage() {
           )}
         </div>
       </Card>
+      <NumberBaseKnowledge />
     </ToolLayout>
   );
 }

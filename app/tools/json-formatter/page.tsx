@@ -41,47 +41,40 @@ export default function JSONFormatterPage() {
   return (
     <ToolLayout
       title="JSON Formatter"
-      description="Format, validate, and beautify your JSON data instantly"
+      description="Format, validate, or minify JSON."
       icon={FileJson}
-      badges={[{ label: 'Auto Validation', icon: Sparkles }, { label: 'Fast' }]}
     >
-      <JSONKnowledge />
-
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-2 shadow-xl transition-shadow overflow-hidden hover:shadow-2xl">
-          <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 p-6">
-            <h2 className="font-semibold text-xl">Input JSON</h2>
-            <p className="text-sm text-muted-foreground">
-              Paste or type your JSON data below
-            </p>
-          </div>
-          <div className="p-6 pt-4">
+        <Card className="min-w-0 p-3 sm:p-4">
+          <label className="text-sm font-semibold" htmlFor="json-input">Input JSON</label>
+          <div>
             <Textarea
+              id="json-input"
               placeholder='{"name": "John", "age": 30}'
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className={`font-mono border-2 shadow-inner text-sm min-h-[450px] transition-colors ${
+              className={`font-mono text-sm tool-editor transition-colors ${
                 error
                   ? 'border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/40'
                   : 'focus:border-primary'
               }`}
             />
-            <div className="flex mt-4 gap-2">
+            <div className="flex mt-3 gap-2">
               <Button
                 onClick={formatJSON}
                 size="lg"
-                className="flex-1 shadow-lg"
+                className="flex-1 px-2"
               >
-                <Sparkles className="h-4 mr-2 w-4" />
-                Format & Beautify
+                <Sparkles className="size-4" />
+                Format
               </Button>
               <Button
                 onClick={minifyJSON}
                 variant="outline"
                 size="lg"
-                className="bg-transparent flex-1"
+                className="bg-transparent flex-1 px-2"
               >
-                <Minimize2 className="h-4 mr-2 w-4" />
+                <Minimize2 className="size-4" />
                 Minify
               </Button>
             </div>
@@ -93,26 +86,23 @@ export default function JSONFormatterPage() {
           </div>
         </Card>
 
-        <Card className="border-2 shadow-xl transition-shadow overflow-hidden hover:shadow-2xl">
-          <div className="bg-gradient-to-r to-transparent flex from-primary/10 via-primary/5 p-6 items-center justify-between">
-            <div>
-              <h2 className="font-semibold text-xl">Formatted Output</h2>
-              <p className="text-sm text-muted-foreground">
-                Your beautified JSON result
-              </p>
-            </div>
+        <Card className="min-w-0 p-3 sm:p-4">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-semibold" htmlFor="json-output">Formatted output</label>
             {output && <CopyButton text={output} className="shadow-md" />}
           </div>
-          <div className="p-6 pt-4">
+          <div>
             <Textarea
+              id="json-output"
               value={output}
               readOnly
               placeholder="Formatted JSON will appear here..."
-              className="font-mono bg-muted/30 border-2 shadow-inner text-sm min-h-[450px]"
+              className="font-mono bg-muted/30 text-sm tool-editor"
             />
           </div>
         </Card>
       </div>
+      <JSONKnowledge />
     </ToolLayout>
   )
 }

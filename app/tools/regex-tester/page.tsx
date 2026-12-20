@@ -135,8 +135,6 @@ info@website.net`)
         { label: 'Developer friendly' },
       ]}
     >
-      <RegexTesterKnowledge />
-
       <Card className="space-y-6 p-6">
         <div className="space-y-4">
           <div className="space-y-2">
@@ -232,6 +230,7 @@ info@website.net`)
           </div>
         </Card>
       )}
+      <RegexTesterKnowledge />
     </ToolLayout>
   )
 }

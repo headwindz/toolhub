@@ -143,8 +143,6 @@ export default function TypingExercisePage() {
         { label: "PC" },
       ]}
     >
-      <TypingKnowledge />
-
       {/* Difficulty Selection */}
       <Card className="border-2 p-6">
         <div className="space-y-4">
@@ -310,6 +308,7 @@ export default function TypingExercisePage() {
           )}
         </div>
       </Card>
+      <TypingKnowledge />
     </ToolLayout>
   );
 }

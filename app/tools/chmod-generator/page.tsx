@@ -151,7 +151,6 @@ export default function ChmodGeneratorPage() {
       icon={Terminal}
     >
       <div className="space-y-6">
-        <ChmodKnowledge />
         <PermissionConfig
           permissions={permissions}
           updatePermission={updatePermission}
@@ -169,6 +168,7 @@ export default function ChmodGeneratorPage() {
           setSymbolicPermission={setSymbolicPermission}
         />
       </div>
+      <ChmodKnowledge />
     </ToolLayout>
   )
 }

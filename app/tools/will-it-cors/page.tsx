@@ -308,8 +308,6 @@ export default function WillItCORSPage() {
       icon={Shield}
       badges={[{ label: 'CORS Analyzer' }]}
     >
-      <CORSKnowledge />
-
       <Card className="border-2 shadow-xl p-6 mb-6">
         <h2 className="text-xl font-semibold mb-4">Request Configuration</h2>
 
@@ -414,6 +412,7 @@ export default function WillItCORSPage() {
       </Card>
 
       {renderResult()}
+      <CORSKnowledge />
     </ToolLayout>
   )
 }

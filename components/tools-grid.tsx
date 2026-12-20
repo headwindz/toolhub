@@ -2,7 +2,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { LayoutGrid, Search, X } from 'lucide-react'
 import { categories, CategoryId } from '@/constants/categories'
 import { tools } from '@/constants/tools'
@@ -81,12 +80,10 @@ function Launcher({
   activeCategory: CategoryId
   close?: () => void
 }) {
-  const router = useRouter()
   const [query, setQuery] = useState('')
   const [dialogCategory, setDialogCategory] = useState(CategoryId.All)
   const category = close ? dialogCategory : activeCategory
   const [selected, setSelected] = useState(-1)
-  const nav = useRef<HTMLElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const label = sections.find((c) => c.id === category)?.name
@@ -95,31 +92,6 @@ function Launcher({
       query.trim() || category === CategoryId.All || tool.category === category
   )
   useShortcut(() => input.current?.select())
-  useEffect(() => {
-    function switchCategory(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey
-      )
-        return
-      const editing =
-        event.target instanceof HTMLElement &&
-        event.target.closest('input,textarea,select,[contenteditable]')
-      if (editing && !event.altKey) return
-      const match = /^Digit([1-8])$/.exec(event.code)
-      if (!match) return
-      const item = nav.current?.children[Number(match[1]) - 1]
-      if (item instanceof HTMLElement) {
-        event.preventDefault()
-        item.click()
-      }
-    }
-    window.addEventListener('keydown', switchCategory)
-    return () => window.removeEventListener('keydown', switchCategory)
-  }, [])
   useEffect(() => {
     if (close) input.current?.focus()
   }, [])
@@ -136,15 +108,19 @@ function Launcher({
         ?.querySelectorAll('a')
         [selected]?.scrollIntoView({ block: 'nearest' })
   }, [selected])
+  function categoryUrl(id: CategoryId) {
+    return id === CategoryId.All ? '/' : '/category/' + id
+  }
   function choose(id: CategoryId) {
     if (close) setDialogCategory(id)
+    else if (location.pathname !== categoryUrl(id))
+      window.history.pushState(null, '', categoryUrl(id))
     setQuery('')
   }
   const panel = (
     <div className="launcher">
       <span className="sr-only" id="launcher-instructions">
-        Press Alt and a number from 1 to 8 to switch categories. Use the up and
-        down arrows to select a tool. Press Enter to open it.
+        Use the up and down arrows to select a tool. Press Enter to open it.
       </span>
       <span className="sr-only" role="status">
         {visible[selected]?.name}
@@ -213,26 +189,18 @@ function Launcher({
           </Button>
         )}
       </div>
-      <nav ref={nav} aria-label="Categories">
-        {sections.map(({ id, name, icon }, index) => {
-          const shortcut = {
-            title: name + ' · Alt+' + (index + 1),
-            'aria-keyshortcuts': 'Alt+' + (index + 1),
-          }
+      <nav aria-label="Categories">
+        {sections.map(({ id, name, icon }) => {
           const Icon = id === CategoryId.All ? LayoutGrid : icon
           const content = (
             <>
               <Icon aria-hidden />
-              <span aria-hidden="true" className="number-key">
-                {index + 1}
-              </span>
               {id === CategoryId.All ? 'All tools' : name}
             </>
           )
           const active = id === (query.trim() ? CategoryId.All : category)
           return close ? (
             <button
-              {...shortcut}
               key={id}
               aria-pressed={active}
               onClick={() => choose(id)}
@@ -241,13 +209,13 @@ function Launcher({
             </button>
           ) : (
             <Link
-              {...shortcut}
               key={id}
-              href={id === CategoryId.All ? '/' : '/category/' + id}
-              scroll={false}
+              href={categoryUrl(id)}
+              prefetch={false}
               aria-current={active ? 'page' : undefined}
-              onNavigate={() => {
-                if (id === activeCategory) choose(id)
+              onNavigate={(event) => {
+                event.preventDefault()
+                choose(id)
               }}
             >
               {content}
@@ -264,7 +232,6 @@ function Launcher({
               : label}{' '}
           <span>{visible.length}</span>
         </h2>
-        <span className="shortcut-tip">Alt + 1–8</span>
       </div>
       <div ref={list} className="tool-results">
         {visible.map(({ name, icon: Icon, href, description }, index) => (
@@ -292,11 +259,7 @@ function Launcher({
             No matches. Try another search.
             <Button
               variant="ghost"
-              onClick={() => {
-                if (!close && activeCategory !== CategoryId.All)
-                  router.push('/')
-                else choose(CategoryId.All)
-              }}
+              onClick={() => choose(CategoryId.All)}
             >
               Show all tools
             </Button>

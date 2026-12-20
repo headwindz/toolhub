@@ -87,7 +87,6 @@ export default function ColorPickerPage() {
       description="Pick a color and copy its HEX, RGB or HSL value"
       icon={Palette}
     >
-      <ColorKnowledge />
       <div className="grid gap-5 md:grid-cols-2">
         <Card className="gap-4 p-4 sm:p-6 overflow-hidden">
           <div
@@ -164,6 +163,7 @@ export default function ColorPickerPage() {
           </div>
         </Card>
       </div>
+      <ColorKnowledge />
     </ToolLayout>
   );
 }

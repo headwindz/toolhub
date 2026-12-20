@@ -94,8 +94,6 @@ export default function UrlParserPage() {
       icon={Link}
     >
       <div className="space-y-6">
-        <UrlKnowledge />
-
         <UrlParserGenerator
           url={currentUrl}
           setUrl={setCurrentUrl}
@@ -103,6 +101,7 @@ export default function UrlParserPage() {
           updateUrlPart={updateUrlPart}
         />
       </div>
+      <UrlKnowledge />
     </ToolLayout>
   )
 }

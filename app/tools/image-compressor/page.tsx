@@ -104,13 +104,11 @@ export default function ImageCompressorPage() {
       description="Compress images without losing quality"
       icon={ImageIcon}
     >
-      <ImageCompressorKnowledge />
-
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
           <h2 className="font-semibold text-lg mb-4">Upload Image</h2>
           <div className="space-y-4">
-            <div className="border-dashed rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-[300px] p-8 transition-colors items-center justify-center hover:border-muted-foreground/50">
+            <div className="border-dashed rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-40 lg:min-h-60 p-4 transition-colors items-center justify-center hover:border-muted-foreground/50">
               {originalImage ? (
                 <div className="space-y-4 text-center">
                   <img
@@ -190,7 +188,7 @@ export default function ImageCompressorPage() {
         <Card className="p-6">
           <h2 className="font-semibold text-lg mb-4">Compressed Result</h2>
           <div className="space-y-4">
-            <div className="rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-[300px] p-8 items-center justify-center">
+            <div className="rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-40 lg:min-h-60 p-4 items-center justify-center">
               {compressedImage ? (
                 <div className="space-y-4 text-center">
                   <img
@@ -232,6 +230,7 @@ export default function ImageCompressorPage() {
           </div>
         </Card>
       </div>
+      <ImageCompressorKnowledge />
     </ToolLayout>
   )
 }

@@ -181,8 +181,6 @@ export default function UserAgentPage() {
       icon={Chrome}
       badges={[{ label: "Browser Info" }, { label: "Device Detection" }]}
     >
-      <UserAgentKnowledge />
-
       {/* Custom User Agent Input */}
       <Card className="border-2 p-6">
         <div className="space-y-4">
@@ -297,6 +295,7 @@ export default function UserAgentPage() {
           </div>
         </Card>
       )}
+      <UserAgentKnowledge />
     </ToolLayout>
   );
 }
