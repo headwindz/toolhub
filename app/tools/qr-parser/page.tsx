@@ -139,8 +139,6 @@ export default function QRParserPage() {
       icon={Scan}
       badges={[{ label: 'Client-side parsing' }, { label: 'Privacy-first' }]}
     >
-      <QRParserKnowledge />
-
       <Card className="border-2 shadow-xl overflow-hidden">
         <div className="bg-gradient-to-r to-transparent from-purple-500/10 via-purple-500/5 px-6 py-3">
           <h2 className="font-semibold text-xl">Upload or paste QR code</h2>
@@ -223,6 +221,7 @@ export default function QRParserPage() {
           {!uploadedImage && <Info />}
         </div>
       </Card>
+      <QRParserKnowledge />
     </ToolLayout>
   )
 }

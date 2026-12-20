@@ -16,9 +16,11 @@ export function KnowledgeSection({
   children,
 }: KnowledgeSectionProps) {
   return (
-    <Card className="border-2 overflow-hidden">
-      <CommonCollapsible title={title} description={description}>
-        <div className="space-y-4 text-sm leading-relaxed p-6">{children}</div>
+    <Card className="tool-guide overflow-hidden">
+      <CommonCollapsible defaultOpen title={title} description={description}>
+        <div className="tool-guide-content space-y-5 text-sm leading-relaxed p-4 sm:p-6">
+          {children}
+        </div>
       </CommonCollapsible>
     </Card>
   );

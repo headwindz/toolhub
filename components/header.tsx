@@ -12,11 +12,11 @@ type HeaderProps = {
 
 export function Header({ onSearch }: HeaderProps) {
   const { resolvedTheme, setTheme } = useTheme()
-  function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+  function selectTheme(event: React.MouseEvent<HTMLButtonElement>, next: 'light' | 'dark') {
+    if (next === resolvedTheme) return
     const page = document as Document & {
       startViewTransition?: (update: () => void) => unknown
     }
-    const next = resolvedTheme === 'dark' ? 'light' : 'dark'
     if (
       !page.startViewTransition ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -73,17 +73,18 @@ export function Header({ onSearch }: HeaderProps) {
             </svg>
           </a>
         </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Toggle theme"
-          aria-pressed={resolvedTheme === 'dark'}
-          className="theme-toggle"
-          onClick={toggleTheme}
-        >
-          <Sun aria-hidden />
-          <Moon aria-hidden />
-        </Button>
+        <div className="theme-toggle" role="group" aria-label="Theme">
+          {(['light', 'dark'] as const).map((mode) => (
+            <button
+              key={mode}
+              aria-label={mode === 'light' ? 'Light mode' : 'Dark mode'}
+              aria-pressed={resolvedTheme === mode}
+              onClick={(event) => selectTheme(event, mode)}
+            >
+              {mode === 'light' ? <Sun aria-hidden /> : <Moon aria-hidden />}
+            </button>
+          ))}
+        </div>
       </div>
     </header>
   )

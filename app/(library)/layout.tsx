@@ -1,6 +1,6 @@
 'use client'
 
-import { useParams } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { ToolsGrid } from '@/components/tools-grid'
 import { categories, CategoryId } from '@/constants/categories'
 
@@ -9,7 +9,7 @@ export default function LibraryLayout({
 }: {
   children: React.ReactNode
 }) {
-  const { category } = useParams<{ category?: string }>()
+  const category = usePathname().split('/')[2]
   const active = categories.find(({ id }) => id === category)
   return (
     <>

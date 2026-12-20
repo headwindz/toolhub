@@ -143,8 +143,8 @@ export default function CountryCodePage() {
       icon={Globe}
       badges={[{ label: "Reference" }, { label: "International" }]}
     >
-      <CountryCodeKnowledge />
       {renderContent()}
+      <CountryCodeKnowledge />
     </ToolLayout>
   );
 }

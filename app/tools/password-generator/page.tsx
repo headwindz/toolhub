@@ -67,8 +67,6 @@ export default function PasswordGeneratorPage() {
         { label: 'Offline' },
       ]}
     >
-      <PasswordKnowledge />
-
       <Card className="border-2 shadow-xl overflow-hidden">
         <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 p-6">
           <div className="flex items-center justify-between">
@@ -244,6 +242,7 @@ export default function PasswordGeneratorPage() {
           </div>
         </div>
       </Card>
+      <PasswordKnowledge />
     </ToolLayout>
   )
 }

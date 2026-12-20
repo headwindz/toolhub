@@ -78,8 +78,6 @@ export default function CaseConverterPage() {
         { label: 'Developer friendly' },
       ]}
     >
-      <CaseConverterKnowledge />
-
       <Card className="space-y-4 p-6">
         <div className="space-y-2">
           <Label htmlFor="case-input" className="font-semibold">
@@ -147,6 +145,7 @@ export default function CaseConverterPage() {
           </div>
         )}
       </Card>
+      <CaseConverterKnowledge />
     </ToolLayout>
   )
 }

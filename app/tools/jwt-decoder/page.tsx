@@ -106,8 +106,6 @@ export default function JwtDecoderPage() {
       icon={Shield}
       badges={[{ label: 'Instant' }, { label: 'Secure' }]}
     >
-      <JwtKnowledge />
-
       <Card className="border-2 overflow-hidden">
         <div className="space-y-4 p-6">
           <div>
@@ -276,6 +274,7 @@ export default function JwtDecoderPage() {
           </Card>
         </>
       )}
+      <JwtKnowledge />
     </ToolLayout>
   )
 }

@@ -212,8 +212,6 @@ export default function SvgPreviewPage() {
       icon={FileCode}
       badges={[{ label: 'Design' }, { label: 'Developer' }]}
     >
-      <SvgPreviewKnowledge />
-
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Editor Panel */}
         <Card className="border-2 overflow-hidden">
@@ -254,7 +252,7 @@ export default function SvgPreviewPage() {
             <Textarea
               value={svgCode}
               onChange={(e) => setSvgCode(e.target.value)}
-              className="font-mono text-sm min-h-[400px]"
+              className="font-mono text-sm min-h-44 lg:min-h-72"
               placeholder="Paste your SVG code here or upload an SVG file..."
             />
 
@@ -345,7 +343,7 @@ export default function SvgPreviewPage() {
 
             {/* Preview Area */}
             <div
-              className="rounded-lg flex border-2 border-muted-foreground/25 min-h-[400px] overflow-auto transition-colors items-center justify-center"
+              className="rounded-lg flex border-2 border-muted-foreground/25 min-h-44 lg:min-h-72 overflow-auto transition-colors items-center justify-center"
               style={{ backgroundColor }}
             >
               {svgCode && !error ? (
@@ -375,6 +373,7 @@ export default function SvgPreviewPage() {
           </div>
         </Card>
       </div>
+      <SvgPreviewKnowledge />
     </ToolLayout>
   )
 }

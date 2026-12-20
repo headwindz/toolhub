@@ -1,5 +1,6 @@
 'use client'
 
+import { BackToTop } from '@/components/back-to-top'
 import { ToolSwitcher } from '@/components/tools-grid'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@vercel/analytics/next'
@@ -24,7 +25,7 @@ export default function RootLayout({
           name="description"
           content="Collection of free online utility tools for developers and creators"
         />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/icon.svg" />
       </head>
       <body className={`font-sans antialiased`}>
@@ -37,6 +38,7 @@ export default function RootLayout({
           <div className="site-shell">
             {isTool && <ToolSwitcher key={pathname} />}
             <main className={isTool ? 'workbench' : undefined}>{children}</main>
+            <BackToTop />
           </div>
         </ThemeProvider>
         <Analytics />

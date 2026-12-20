@@ -112,8 +112,6 @@ export default function MathQuizPage() {
       icon={Calculator}
       badges={[{ label: "Printable" }, { label: "No Time Limit" }]}
     >
-      <MathQuizKnowledge />
-
       <Card className="p-6 gap-3">
         <div>
           <Label htmlFor="num-questions" className="font-semibold mb-2 block">
@@ -242,6 +240,7 @@ export default function MathQuizPage() {
           </div>
         </div>
       )}
+      <MathQuizKnowledge />
     </ToolLayout>
   );
 }

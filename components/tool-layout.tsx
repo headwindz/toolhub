@@ -5,7 +5,7 @@ interface ToolLayoutProps {
   title: string;
   description: string;
   icon: LucideIcon;
-  // category: string
+  compact?: boolean;
   badges?: { label: string; icon?: LucideIcon }[];
   children: React.ReactNode;
 }
@@ -14,27 +14,24 @@ export function ToolLayout({
   title,
   description,
   icon: Icon,
+  compact = true,
   badges = [],
   children,
 }: ToolLayoutProps) {
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6">
+    <div className={compact ? "space-y-4" : "mx-auto max-w-[1440px] space-y-6"}>
       <div className="flex items-start justify-between">
-        <div className="flex gap-4 items-start">
-          <div className="bg-primary/10 flex rounded-xl shrink-0 h-12 text-primary w-12 items-center justify-center">
-            <Icon className="h-7 w-7" />
+        <div className={compact ? "flex gap-3 items-center" : "flex gap-4 items-start"}>
+          <div className={`bg-primary/10 flex rounded-xl shrink-0 text-primary items-center justify-center ${compact ? "size-10" : "size-12"}`}>
+            <Icon className={compact ? "size-6" : "size-7"} />
           </div>
           <div>
             <div className="flex gap-2 items-center">
-              <h1 className="font-bold tracking-tight text-2xl sm:text-3xl">{title}</h1>
-              {/* reserved for tag */}
-              {/* <Badge variant="secondary" className="mt-1">
-                {category}
-              </Badge> */}
+              <h1 className={`font-bold tracking-tight ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>{title}</h1>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+            <p className={`text-sm text-muted-foreground ${compact ? "" : "mt-1"}`}>{description}</p>
             {badges.length > 0 && (
-              <div className="flex mt-3 flex-wrap gap-2">
+              <div className="hidden lg:flex mt-1.5 flex-wrap gap-2">
                 {badges.map((badge, index) => (
                   <Badge key={index} variant="outline" className="font-normal">
                     {badge.icon && <badge.icon className="h-3 mr-1 w-3" />}
@@ -47,7 +44,7 @@ export function ToolLayout({
         </div>
       </div>
 
-      <div className="space-y-6">{children}</div>
+      <div className="space-y-4">{children}</div>
     </div>
   );
 }

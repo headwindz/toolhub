@@ -10,7 +10,6 @@ import {
   ChevronRight,
   Eye,
   FileJson,
-  Sparkles,
 } from "lucide-react";
 import { useState } from "react";
 import { JSONViewerKnowledge } from "./knowledge";
@@ -253,50 +252,42 @@ export default function JSONViewerPage() {
   return (
     <ToolLayout
       title="JSON Viewer"
-      description="View and explore JSON data in an interactive tree format"
+      description="Expand and collapse nested JSON values."
       icon={Eye}
-      badges={[
-        { label: "Interactive", icon: Sparkles },
-        { label: "Collapsible" },
-      ]}
     >
-      <JSONViewerKnowledge />
-
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-2 shadow-xl transition-shadow overflow-hidden hover:shadow-2xl">
-          <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 p-6">
-            <h2 className="font-semibold text-xl">Input JSON</h2>
-            <p className="text-sm text-muted-foreground">
-              Paste your JSON data to visualize
-            </p>
-          </div>
-          <div className="p-6 pt-4">
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        <Card className="min-w-0 p-3 sm:p-4">
+          <label htmlFor="json-input" className="font-semibold text-sm">
+            Input JSON
+          </label>
+          <div>
             <Textarea
+              id="json-input"
               placeholder='{"name": "John", "age": 30, "hobbies": ["reading", "coding"]}'
               value={input}
               onChange={(e) => handleInputChange(e.target.value)}
-              className={`font-mono border-2 shadow-inner text-sm min-h-[450px] transition-colors ${
+              className={`font-mono text-sm tool-editor transition-colors ${
                 error
                   ? "border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/40"
                   : "focus:border-primary"
               }`}
             />
-            <div className="flex mt-4 gap-2">
+            <div className="flex mt-3 gap-2">
               <Button
                 onClick={parseJSON}
                 size="lg"
-                className="flex-1 shadow-lg"
+                className="flex-1 min-w-0 px-2"
               >
-                <Eye className="h-4 mr-2 w-4" />
-                View Tree
+                <Eye className="size-4" />
+                View tree
               </Button>
               <Button
                 onClick={loadSample}
                 variant="outline"
                 size="lg"
-                className="bg-transparent"
+                className="bg-transparent px-3"
               >
-                <FileJson className="h-4 mr-2 w-4" />
+                <FileJson className="size-4" />
                 Sample
               </Button>
             </div>
@@ -308,35 +299,26 @@ export default function JSONViewerPage() {
           </div>
         </Card>
 
-        <Card className="border-2 shadow-xl transition-shadow overflow-hidden hover:shadow-2xl">
-          <div className="bg-gradient-to-r to-transparent flex from-primary/10 via-primary/5 p-6 items-center justify-between">
-            <div>
-              <h2 className="font-semibold text-xl">Tree View</h2>
-              <p className="text-sm text-muted-foreground">
-                Click to expand/collapse nodes
-              </p>
-            </div>
+        <Card className="min-w-0 p-3 sm:p-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-semibold text-sm">Tree view</h2>
             {parsedData && (
               <CopyButton text={JSON.stringify(parsedData, null, 2)} />
             )}
           </div>
-          <div className="p-6 pt-4">
-            {parsedData ? (
-              <div className="rounded-lg font-mono bg-muted/30 border-2 shadow-inner text-sm min-h-[450px] max-h-[450px] p-4 overflow-y-auto">
-                <TreeNode data={parsedData} />
-              </div>
-            ) : (
-              <div className="border-dashed rounded-lg flex border-2 min-h-[450px] items-center justify-center">
-                <div className="text-center text-muted-foreground">
-                  <Eye className="mx-auto h-12 mb-3 opacity-20 w-12" />
-                  <p className="font-medium text-sm">Enter JSON to view tree</p>
-                  <p className="text-xs">Data will appear here</p>
-                </div>
-              </div>
-            )}
-          </div>
+          {parsedData ? (
+            <div className="rounded-lg font-mono bg-muted/30 border text-sm max-h-[50dvh] p-3 overflow-auto">
+              <TreeNode data={parsedData} />
+            </div>
+          ) : (
+            <div className="flex flex-1 gap-2 rounded-lg bg-muted/40 min-h-16 items-center justify-center text-sm text-muted-foreground">
+              <Eye className="size-4" />
+              <p>Your JSON tree will appear here.</p>
+            </div>
+          )}
         </Card>
       </div>
+      <JSONViewerKnowledge />
     </ToolLayout>
   );
 }

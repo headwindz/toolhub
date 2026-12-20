@@ -67,8 +67,8 @@ export default function HashGeneratorPage() {
     if (!hashes.some((h) => h.value)) {
       return (
         <div className="text-sm text-muted-foreground">
-          No hashes yet. Enter text on the left and click
-          <span className="font-medium"> Generate Hashes</span>.
+          Enter text and select
+          <span className="font-medium"> Generate hashes</span>.
         </div>
       )
     }
@@ -100,11 +100,10 @@ export default function HashGeneratorPage() {
       description="Generate cryptographic hashes (SHA-1, SHA-256, SHA-512)"
       icon={Hash}
     >
-      <HashKnowledge />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-6">
-          <Label htmlFor="input" className="mb-2 block">
-            Enter Text
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card className="p-4 sm:p-6">
+          <Label htmlFor="input" className="block">
+            Enter text
           </Label>
           <Textarea
             id="input"
@@ -115,25 +114,22 @@ export default function HashGeneratorPage() {
           />
           <Button
             onClick={handleGenerate}
-            className="mt-4 w-full"
+            className="w-full"
             size="lg"
             disabled={!input}
           >
-            Generate Hashes
+            Generate hashes
           </Button>
         </Card>
 
         <div className="lg:top-20 lg:sticky">
-          <Card className="p-6">
-            <div className="mb-4">
-              <Label className="font-semibold text-base">
-                Generated Hashes
-              </Label>
-            </div>
+          <Card className="p-4 sm:p-6">
+            <h2 className="font-semibold">Generated hashes</h2>
             {renderHashes()}
           </Card>
         </div>
       </div>
+      <HashKnowledge />
     </ToolLayout>
   )
 }

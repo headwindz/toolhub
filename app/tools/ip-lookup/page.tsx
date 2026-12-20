@@ -86,8 +86,6 @@ export default function IpLookupPage() {
       icon={Globe}
       badges={[{ label: 'Real-time' }, { label: 'Accurate' }]}
     >
-      <IpKnowledge />
-
       <Card className="border-2 overflow-hidden">
         <div className="space-y-4 p-6">
           <div>
@@ -193,6 +191,7 @@ export default function IpLookupPage() {
           </div>
         )}
       </Card>
+      <IpKnowledge />
     </ToolLayout>
   )
 }

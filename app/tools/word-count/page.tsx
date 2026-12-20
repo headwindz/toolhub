@@ -65,7 +65,6 @@ export default function WordCountPage() {
       icon={FileText}
       badges={[{ label: "Real-time" }, { label: "Detailed Stats" }]}
     >
-      <WordCountKnowledge />
 
       <Card className="border-2 overflow-hidden">
         <div className="space-y-4 p-6">
@@ -112,6 +111,7 @@ export default function WordCountPage() {
           </div>
         </div>
       </Card>
+      <WordCountKnowledge />
     </ToolLayout>
   );
 }

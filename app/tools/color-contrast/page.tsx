@@ -112,8 +112,6 @@ export default function ColorContrastPage() {
       icon={Contrast}
       badges={[{ label: 'WCAG' }, { label: 'AA/AAA' }]}
     >
-      <ContrastKnowledge />
-
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="space-y-4 p-6">
           <CardHeader
@@ -220,6 +218,7 @@ export default function ColorContrastPage() {
           )}
         </Card>
       </div>
+      <ContrastKnowledge />
     </ToolLayout>
   )
 }
