@@ -11,7 +11,8 @@ import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { Lock, Shield, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { PasswordKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function PasswordGeneratorPage() {
   const [password, setPassword] = useState('')
@@ -242,7 +243,7 @@ export default function PasswordGeneratorPage() {
           </div>
         </div>
       </Card>
-      <PasswordKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

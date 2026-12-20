@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Activity, Search } from 'lucide-react'
 import { useState, useMemo } from 'react'
-import { HTTPKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 type StatusCode = {
   code: number
@@ -762,7 +763,7 @@ export default function HTTPStatusCodePage() {
           </p>
         </Card>
       )}
-      <HTTPKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

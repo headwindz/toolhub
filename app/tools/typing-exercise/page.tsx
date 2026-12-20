@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { KeyboardGuide } from "./keyboard-guide";
-import { TypingKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 const SAMPLE_TEXTS = {
   easy: [
@@ -308,7 +309,7 @@ export default function TypingExercisePage() {
           )}
         </div>
       </Card>
-      <TypingKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

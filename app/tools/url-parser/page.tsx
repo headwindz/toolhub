@@ -3,7 +3,8 @@
 import { ToolLayout } from '@/components/tool-layout'
 import { Link } from 'lucide-react'
 import { useState, useEffect } from 'react'
-import { UrlKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { UrlParserGenerator } from './url-parser-generator'
 import { UrlParts } from './types'
 
@@ -101,7 +102,7 @@ export default function UrlParserPage() {
           updateUrlPart={updateUrlPart}
         />
       </div>
-      <UrlKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

@@ -75,7 +75,7 @@ Toolhub includes (but isn’t limited to):
 
 1. Create a new folder under `app/tools/<tool-name>`.
 2. Add a `page.tsx` entry point.
-3. (Optional) Add a `knowledge.tsx` for documentation content.
+3. (Optional) Add `knowledge.md` with a `# Title`, a blank line, a one-line description, then `##` sections. Import it as `guide` and render `<KnowledgeSection markdown={guide} />` inside `ToolLayout`. See [the hash generator](app/tools/hash-generator/page.tsx).
 4. Register the tool in `constants/tools.tsx` and assign a category in `constants/categories.tsx` if needed.
 
 ## Deployment

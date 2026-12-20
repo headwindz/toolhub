@@ -10,7 +10,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { FileImage, Loader2, ScanText, Upload, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
-import { TextExtractorKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function TextExtractorPage() {
   const [image, setImage] = useState<string | null>(null)
@@ -248,7 +249,7 @@ export default function TextExtractorPage() {
           </div>
         </Card>
       </div>
-      <TextExtractorKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

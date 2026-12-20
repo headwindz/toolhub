@@ -15,7 +15,8 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Calculator, Printer } from "lucide-react";
 import { useRef, useState } from "react";
-import { MathQuizKnowledge } from "./math-quiz-knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 export default function MathQuizPage() {
   const [operationType, setOperationType] = useState<OperationType>("addition");
@@ -240,7 +241,7 @@ export default function MathQuizPage() {
           </div>
         </div>
       )}
-      <MathQuizKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

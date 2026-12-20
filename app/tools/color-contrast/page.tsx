@@ -10,7 +10,8 @@ import { Contrast, RefreshCcw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { CardHeader } from './card-header'
 import { ColorInput } from './color-input'
-import { ContrastKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { StatusSection } from './status-section'
 
 const defaultFg = '#111827' // slate-900
@@ -218,7 +219,7 @@ export default function ColorContrastPage() {
           )}
         </Card>
       </div>
-      <ContrastKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

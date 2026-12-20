@@ -3,7 +3,8 @@
 import { ToolLayout } from '@/components/tool-layout'
 import { Terminal } from 'lucide-react'
 import { useState } from 'react'
-import { ChmodKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import {
   PermissionConfig,
   Role,
@@ -168,7 +169,7 @@ export default function ChmodGeneratorPage() {
           setSymbolicPermission={setSymbolicPermission}
         />
       </div>
-      <ChmodKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

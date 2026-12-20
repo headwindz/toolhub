@@ -7,7 +7,8 @@ import { Select } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { ArrowRightLeft, Download, Upload } from 'lucide-react'
 import { useState } from 'react'
-import { DataConverterKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { convertData, DataFormat, FormatInfo, SUPPORTED_FORMATS } from './utils'
 import { CopyButton } from '@/components/copy-button'
 import { SAMPLE_DATA } from './data-converter'
@@ -254,7 +255,7 @@ export default function DataConverterPage() {
           </div>
         </Card>
       </div>
-      <DataConverterKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

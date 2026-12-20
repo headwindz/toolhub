@@ -7,7 +7,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { FileCode, AlertCircle, CheckCircle2, Wand2 } from 'lucide-react'
-import { RegexTesterKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { GlobalPatternFlags } from './global-pattern-flags'
 import { Match, IMatch } from './match'
 
@@ -230,7 +231,7 @@ info@website.net`)
           </div>
         </Card>
       )}
-      <RegexTesterKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

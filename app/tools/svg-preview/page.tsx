@@ -20,7 +20,8 @@ import {
   Maximize2,
 } from 'lucide-react'
 import { useState, useCallback, useEffect } from 'react'
-import { SvgPreviewKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function SvgPreviewPage() {
   const [svgCode, setSvgCode] = useState<string>('')
@@ -373,7 +374,7 @@ export default function SvgPreviewPage() {
           </div>
         </Card>
       </div>
-      <SvgPreviewKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

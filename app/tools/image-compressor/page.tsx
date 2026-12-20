@@ -9,7 +9,8 @@ import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { Download, ImageIcon, Loader2, Upload, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
-import { ImageCompressorKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function ImageCompressorPage() {
   const [originalImage, setOriginalImage] = useState<string | null>(null)
@@ -230,7 +231,7 @@ export default function ImageCompressorPage() {
           </div>
         </Card>
       </div>
-      <ImageCompressorKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

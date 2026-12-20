@@ -7,7 +7,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Hash } from 'lucide-react'
 import { useState } from 'react'
-import { HashKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { Button } from '@/components/ui/button'
 
 export default function HashGeneratorPage() {
@@ -129,7 +130,7 @@ export default function HashGeneratorPage() {
           </Card>
         </div>
       </div>
-      <HashKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

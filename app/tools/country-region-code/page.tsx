@@ -8,7 +8,8 @@ import { Label } from "@/components/ui/label";
 import { AlertCircle, Globe, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CountryCard } from "./country-card";
-import { CountryCodeKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 import countryData from "./countries.json";
 
 interface Country {
@@ -144,7 +145,7 @@ export default function CountryCodePage() {
       badges={[{ label: "Reference" }, { label: "International" }]}
     >
       {renderContent()}
-      <CountryCodeKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

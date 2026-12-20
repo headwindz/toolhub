@@ -16,7 +16,8 @@ import {
   Tablet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { UserAgentKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 interface UAInfo {
   userAgent: string;
@@ -295,7 +296,7 @@ export default function UserAgentPage() {
           </div>
         </Card>
       )}
-      <UserAgentKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

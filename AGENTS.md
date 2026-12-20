@@ -27,7 +27,7 @@ This repository is maintained with automated coding agents. Use the guidance bel
 - Prefer client-side processing for tool logic when feasible.
 - Use TypeScript types for props and tool state.
 - Reuse existing UI components from `components/ui` before adding new ones.
-- Follow existing naming and folder conventions for tool files (e.g., `knowledge.tsx`, `utils.ts`).
+- Follow existing naming and folder conventions for tool files (e.g., `knowledge.md`, `utils.ts`).
 
 ## Running
 
@@ -39,7 +39,7 @@ This repository is maintained with automated coding agents. Use the guidance bel
 ## Typical tool structure
 
 - `page.tsx`: Main UI and layout for the tool.
-- `knowledge.tsx`: Optional educational content for the tool.
+- `knowledge.md`: Optional guide rendered by `KnowledgeSection`. Start with a plain # title, a blank line, a one-line description, then ## sections.
 - `utils.ts` or `<tool>.ts`: Shared logic and helpers.
 - Small, focused components may live next to the tool.
 

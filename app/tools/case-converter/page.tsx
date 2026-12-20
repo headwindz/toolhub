@@ -8,7 +8,8 @@ import { Card } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { CaseSensitive, Wand2 } from 'lucide-react'
-import { CaseConverterKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 type CaseStyle = {
   label: string
@@ -145,7 +146,7 @@ export default function CaseConverterPage() {
           </div>
         )}
       </Card>
-      <CaseConverterKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }
