@@ -5,7 +5,6 @@ const aliases: Record<string, string> = {
   '/json-formatter': 'pretty print beautify lint minify validate',
   '/json-viewer': 'explore inspect expand',
   '/image-compressor': 'shrink reduce size smaller photo png jpg jpeg',
-  '/text-extractor': 'read scan picture photo',
   '/svg-preview': 'vector render',
   '/qr-generator': 'create barcode',
   '/qr-parser': 'scan read barcode',
@@ -26,10 +25,8 @@ const aliases: Record<string, string> = {
   '/password-generator': 'random secure',
   '/math-quiz': 'arithmetic',
   '/typing-exercise': 'keyboard speed',
-  '/snake-game': 'play',
   '/country-region-code': 'dialing',
   '/word-count': 'length characters text',
-  '/public-holidays': 'calendar dates',
 }
 
 export function searchTools(query: string) {
