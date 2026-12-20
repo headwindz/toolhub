@@ -9,7 +9,8 @@ import { Download, QrCode, Sparkles } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import QRCodeLib from 'qrcode'
 import { Empty } from './empty'
-import { QRKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function QRGeneratorPage() {
   const [text, setText] = useState('')
@@ -129,7 +130,7 @@ export default function QRGeneratorPage() {
           {!debouncedText && <Empty />}
         </div>
       </Card>
-      <QRKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

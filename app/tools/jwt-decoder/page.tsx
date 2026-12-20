@@ -7,7 +7,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Shield } from 'lucide-react'
 import { useState } from 'react'
-import { JwtKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 interface DecodedJWT {
   header: Record<string, any>
@@ -274,7 +275,7 @@ export default function JwtDecoderPage() {
           </Card>
         </>
       )}
-      <JwtKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

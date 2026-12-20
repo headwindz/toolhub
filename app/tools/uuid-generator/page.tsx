@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Check, Copy, Key, RefreshCw } from "lucide-react";
 import { useState } from "react";
-import { UUIDKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 export default function UUIDGeneratorPage() {
   const [uuids, setUuids] = useState<string[]>([]);
@@ -106,7 +107,7 @@ export default function UUIDGeneratorPage() {
           </div>
         </Card>
       )}
-      <UUIDKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

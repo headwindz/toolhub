@@ -9,7 +9,8 @@ import { useRef, useState } from 'react'
 import jsQR from 'jsqr'
 import { Info } from './info'
 import { Options } from './options'
-import { QRParserKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { CopyButton } from '@/components/copy-button'
 
 export default function QRParserPage() {
@@ -221,7 +222,7 @@ export default function QRParserPage() {
           {!uploadedImage && <Info />}
         </div>
       </Card>
-      <QRParserKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

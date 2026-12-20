@@ -7,7 +7,8 @@ import { Card } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { FileJson, Minimize2, Sparkles } from 'lucide-react'
 import { useState } from 'react'
-import { JSONKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function JSONFormatterPage() {
   const [input, setInput] = useState('')
@@ -102,7 +103,7 @@ export default function JSONFormatterPage() {
           </div>
         </Card>
       </div>
-      <JSONKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

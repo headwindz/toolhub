@@ -8,7 +8,8 @@ import { Label } from '@/components/ui/label'
 import { Building2, Clock, Globe, Loader2, MapPin, Network } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { InfoCard } from './info-card'
-import { IpKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 
 export default function IpLookupPage() {
   const [ipAddress, setIpAddress] = useState('')
@@ -191,7 +192,7 @@ export default function IpLookupPage() {
           </div>
         )}
       </Card>
-      <IpKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

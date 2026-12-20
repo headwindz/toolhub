@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge'
 import { Select } from '@/components/ui/select'
 import { Shield, AlertCircle, CheckCircle2, XCircle, Info } from 'lucide-react'
 import { useState } from 'react'
-import { CORSKnowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { CodeSamples } from './code-sample'
 import { Solutions } from './solutions'
 
@@ -412,7 +413,7 @@ export default function WillItCORSPage() {
       </Card>
 
       {renderResult()}
-      <CORSKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   )
 }

@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Binary, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { NumberBaseKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 export default function NumberBaseConverterPage() {
   const [decimal, setDecimal] = useState("");
@@ -287,7 +288,7 @@ export default function NumberBaseConverterPage() {
           )}
         </div>
       </Card>
-      <NumberBaseKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

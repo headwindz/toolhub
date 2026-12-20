@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { CopyButton } from '@/components/copy-button'
-import { Base64Knowledge } from './knowledge'
+import { KnowledgeSection } from '@/components/knowledge-section'
+import guide from './knowledge.md'
 import { convertText } from './conversion'
 
 export default function Base64() {
@@ -108,7 +109,7 @@ export default function Base64() {
           Clear
         </Button>
       </div>
-      <Base64Knowledge />
+      <KnowledgeSection markdown={guide} />
     </div>
   )
 }

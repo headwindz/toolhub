@@ -6,7 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FileText } from "lucide-react";
 import { useMemo, useState } from "react";
-import { WordCountKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 export default function WordCountPage() {
   const [text, setText] = useState("");
@@ -111,7 +112,7 @@ export default function WordCountPage() {
           </div>
         </div>
       </Card>
-      <WordCountKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }

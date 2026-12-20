@@ -12,7 +12,8 @@ import {
   FileJson,
 } from "lucide-react";
 import { useState } from "react";
-import { JSONViewerKnowledge } from "./knowledge";
+import { KnowledgeSection } from "@/components/knowledge-section";
+import guide from "./knowledge.md";
 
 type JSONValue = string | number | boolean | null | JSONObject | JSONArray;
 type JSONObject = { [key: string]: JSONValue };
@@ -318,7 +319,7 @@ export default function JSONViewerPage() {
           )}
         </Card>
       </div>
-      <JSONViewerKnowledge />
+      <KnowledgeSection markdown={guide} />
     </ToolLayout>
   );
 }
