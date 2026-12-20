@@ -3,7 +3,7 @@
 import { Card } from '@/components/ui/card'
 import { Coins, Flag, Phone } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { FlagIcon } from '../public-holidays/flag-icon'
+import { FlagIcon } from './flag-icon'
 import { InfoSection } from './info-section'
 
 interface Country {

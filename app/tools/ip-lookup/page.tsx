@@ -18,6 +18,19 @@ export default function IpLookupPage() {
   const [error, setError] = useState('')
   const [currentTime, setCurrentTime] = useState('')
 
+  const [offline, setOffline] = useState(false)
+
+  useEffect(() => {
+    const update = () => setOffline(!navigator.onLine)
+    update()
+    window.addEventListener('online', update)
+    window.addEventListener('offline', update)
+    return () => {
+      window.removeEventListener('online', update)
+      window.removeEventListener('offline', update)
+    }
+  }, [])
+
   const lookupIp = async () => {
     if (!ipAddress.trim()) {
       setError('Please enter an IP address')
@@ -89,12 +102,14 @@ export default function IpLookupPage() {
     >
       <Card className="border-2 overflow-hidden">
         <div className="space-y-4 p-6">
+          {offline && <p role="status">IP lookup requires an internet connection.</p>}
           <div>
             <Label htmlFor="ip-input" className="font-semibold mb-2 block">
               IP Address to Lookup
             </Label>
             <div className="flex gap-2">
               <Input
+                disabled={offline}
                 id="ip-input"
                 placeholder="Enter IP address (e.g., 8.8.8.8)"
                 value={ipAddress}
@@ -102,7 +117,7 @@ export default function IpLookupPage() {
                 onKeyDown={(e) => e.key === 'Enter' && lookupIp()}
                 className="flex-1"
               />
-              <Button onClick={lookupIp} disabled={loading} className="gap-2">
+              <Button onClick={lookupIp} disabled={loading || offline} className="gap-2">
                 {loading && <Loader2 className="h-4 animate-spin w-4" />}
                 {loading ? 'Looking up...' : 'Lookup'}
               </Button>
@@ -111,7 +126,7 @@ export default function IpLookupPage() {
           <Button
             variant="outline"
             onClick={getCurrentIp}
-            disabled={loading}
+            disabled={loading || offline}
             className="w-full gap-2"
           >
             <Globe className="h-4 w-4" />
