@@ -80,6 +80,8 @@ Toolhub includes (but isn’t limited to):
 
 ## Toolhub for macOS
 
+The [desktop architecture guide](docs/desktop-architecture.md) traces a launch from the global shortcut to a tool page and explains how the web interface becomes a Mac app.
+
 Use Node.js 24 and pnpm 12 on a Mac. Run `pnpm install --frozen-lockfile` and then `pnpm desktop:dev`. This builds a static snapshot and opens Electron. Run it again after editing the UI. The desktop app runs without a Next.js server. IP Lookup requires internet access.
 
 Press **Option + Space** from any app to search, use the arrow keys and press Return to open a tool. Escape dismisses the launcher. Change the shortcut in **Toolhub → Settings**. Inside Toolhub, **Command + K** still opens search. Switching tools can discard unfinished input.
