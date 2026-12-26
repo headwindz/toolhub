@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.NEXT_PUBLIC_DESKTOP === '1' ? { output: 'export' } : {}),
   turbopack: {
     rules: {
       '*.md': { loaders: ['./markdown-loader.cjs'], as: '*.js' },

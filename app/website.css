@@ -882,3 +882,35 @@ body:has(.site-shell dialog[open]) {
     backdrop-filter: none;
   }
 }
+
+.desktop-panel .launcher {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  border-radius: 0;
+}
+.desktop-panel .finder {
+  flex: none;
+  height: 60px;
+}
+.desktop-panel .launcher nav,
+.desktop-panel .result-heading {
+  display: none;
+}
+.desktop-panel .tool-results {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+}
+.site-shell dialog.desktop-settings {
+  width: min(400px, 92vw);
+  margin: auto;
+  padding: 24px;
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+}
+.desktop-settings[open] {
+  display: grid;
+  gap: 12px;
+}

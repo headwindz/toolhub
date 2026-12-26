@@ -1,0 +1,14 @@
+appId: me.headwindz.toolhub
+npmRebuild: false
+productName: Toolhub
+directories:
+  output: ../release
+  buildResources: ../../public
+artifactName: Toolhub-${version}-${arch}.${ext}
+files: [build/electron/**, out/**]
+mac:
+  icon: icon-512.png
+  hardenedRuntime: true
+  target: dmg
+dmg:
+  sign: true

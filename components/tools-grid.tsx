@@ -73,11 +73,13 @@ export function ToolsGrid({ activeCategory }: { activeCategory: CategoryId }) {
   return <Launcher activeCategory={activeCategory} />
 }
 
-function Launcher({
+export function Launcher({
+  chooseTool,
   activeCategory,
   close,
 }: {
   activeCategory: CategoryId
+  chooseTool?: (path: string) => void
   close?: () => void
 }) {
   const [query, setQuery] = useState('')
@@ -117,6 +119,24 @@ function Launcher({
     input.current?.focus()
     setQuery('')
   }
+  useEffect(() => {
+    if (!chooseTool) return
+    const focus = () => {
+      setQuery('')
+      setSelected(-1)
+      list.current?.scrollTo(0, 0)
+      input.current?.focus()
+    }
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.isComposing) close?.()
+    }
+    window.addEventListener('focus', focus)
+    window.addEventListener('keydown', dismiss)
+    return () => {
+      window.removeEventListener('focus', focus)
+      window.removeEventListener('keydown', dismiss)
+    }
+  }, [chooseTool, close])
   const panel = (
     <div className="launcher">
       <span className="sr-only" id="launcher-instructions">
@@ -245,7 +265,15 @@ function Launcher({
             key={href}
             className={selected === index ? 'highlighted' : ''}
           >
-            <Link href={'/tools' + href} onClick={close}>
+            <Link
+              href={'/tools' + href}
+              onClick={(event) => {
+                if (chooseTool) {
+                  event.preventDefault()
+                  chooseTool('/tools' + href)
+                } else close?.()
+              }}
+            >
               <span
                 className="glyph"
                 style={{ backgroundColor: iconColors.get(href) }}
