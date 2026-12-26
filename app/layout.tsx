@@ -1,11 +1,12 @@
 'use client'
 
+import { Desktop } from '@/components/desktop'
 import { BackToTop } from '@/components/back-to-top'
 import { ToolSwitcher } from '@/components/tools-grid'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@vercel/analytics/next'
 import { usePathname } from 'next/navigation'
-import { useEffect } from 'react'
+import { Fragment, useEffect } from 'react'
 import type React from 'react'
 import './globals.css'
 import './website.css'
@@ -16,13 +17,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   useEffect(() => {
-    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+    if (
+      process.env.NEXT_PUBLIC_DESKTOP !== '1' &&
+      process.env.NODE_ENV === 'production' &&
+      'serviceWorker' in navigator
+    ) {
       navigator.serviceWorker.register('/sw.js').catch((error) => {
         console.error('Could not register offline support', error)
       })
     }
   }, [])
 
+  const Shell = process.env.NEXT_PUBLIC_DESKTOP === '1' ? Desktop : Fragment
   const pathname = usePathname()
   const isTool = pathname.startsWith('/tools/')
 
@@ -53,12 +59,14 @@ export default function RootLayout({
           storageKey="toolbox-theme"
         >
           <div className="site-shell">
-            {isTool && <ToolSwitcher key={pathname} />}
-            <main className={isTool ? 'workbench' : undefined}>{children}</main>
-            <BackToTop />
+            <Shell>
+              {isTool && <ToolSwitcher key={pathname} />}
+              <main className={isTool ? 'workbench' : undefined}>{children}</main>
+              <BackToTop />
+            </Shell>
           </div>
         </ThemeProvider>
-        <Analytics />
+        {process.env.NEXT_PUBLIC_DESKTOP !== '1' && <Analytics />}
       </body>
     </html>
   )
