@@ -1,0 +1,4 @@
+allowBuilds:
+  '@tailwindcss/oxide': false
+  electron-winstaller: false
+  sharp: false

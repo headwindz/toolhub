@@ -51,7 +51,7 @@ export default function IpLookupPage() {
         setResult(data)
       }
     } catch (err) {
-      setError('Failed to lookup IP address')
+      setError(navigator.onLine ? 'Failed to lookup IP address' : 'Connect to the internet to look up an IP address.')
     } finally {
       setLoading(false)
     }
@@ -68,7 +68,7 @@ export default function IpLookupPage() {
       setResult(data)
       setIpAddress(data.ip)
     } catch (err) {
-      setError('Failed to get current IP')
+      setError(navigator.onLine ? 'Failed to get current IP' : 'Connect to the internet to look up an IP address.')
     } finally {
       setLoading(false)
     }
