@@ -1,5 +1,6 @@
 'use client'
 
+import { LanguageProvider } from '@/components/language'
 import { Desktop } from '@/components/desktop'
 import { BackToTop } from '@/components/back-to-top'
 import { ToolSwitcher } from '@/components/tools-grid'
@@ -59,11 +60,13 @@ export default function RootLayout({
           storageKey="toolbox-theme"
         >
           <div className="site-shell">
-            <Shell>
-              {isTool && <ToolSwitcher key={pathname} />}
-              <main className={isTool ? 'workbench' : undefined}>{children}</main>
-              <BackToTop />
-            </Shell>
+            <LanguageProvider>
+              <Shell>
+                {isTool && <ToolSwitcher key={pathname} />}
+                <main className={isTool ? 'workbench' : undefined}>{children}</main>
+                <BackToTop />
+              </Shell>
+            </LanguageProvider>
           </div>
         </ThemeProvider>
         {process.env.NEXT_PUBLIC_DESKTOP !== '1' && <Analytics />}

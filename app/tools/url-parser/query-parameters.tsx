@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -13,6 +14,7 @@ export function QueryParameters({
   search,
   updateUrlPart,
 }: QueryParametersProps) {
+  const { t } = useLanguage()
   const [queryParams, setQueryParams] = useState<
     Array<{ key: string; value: string | string[] }>
   >([])
@@ -132,15 +134,15 @@ export function QueryParameters({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <Label>Query Parameters</Label>
+        <Label>{t("Query Parameters")}</Label>
         <Button variant="outline" size="sm" onClick={addQueryParam}>
           <Plus className="h-4 w-4 mr-1" />
-          Add Parameter
+          {t("Add Parameter")}
         </Button>
       </div>
 
       {queryParams.length === 0 && (
-        <p className="text-sm text-gray-500 italic">No query parameters</p>
+        <p className="text-sm text-gray-500 italic">{t("No query parameters")}</p>
       )}
 
       <div className="space-y-2">
@@ -158,7 +160,7 @@ export function QueryParameters({
                   onChange={(e) =>
                     updateQueryParam(index, 'key', e.target.value)
                   }
-                  placeholder="Parameter name"
+                  placeholder={t("Parameter name")}
                   className="flex-1 font-mono"
                 />
                 <span className="text-gray-400">=</span>
@@ -175,7 +177,7 @@ export function QueryParameters({
                             isArray ? arrayIndex : undefined
                           )
                         }
-                        placeholder="Parameter value"
+                        placeholder={t("Parameter value")}
                         className="flex-1 font-mono"
                       />
                       {isArray && values.length > 1 && (
@@ -197,7 +199,7 @@ export function QueryParameters({
                       className="text-xs h-6"
                     >
                       <Plus className="h-3 w-3 mr-1" />
-                      Add Value
+                      {t("Add Value")}
                     </Button>
                   )}
                 </div>
@@ -211,7 +213,7 @@ export function QueryParameters({
               </div>
               {isArray && (
                 <p className="text-xs text-gray-500 ml-2">
-                  Array parameter ({values.length} values)
+                  {t("Array parameter (")}{values.length} {t("values)")}
                 </p>
               )}
             </div>

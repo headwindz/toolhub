@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Card } from '@/components/ui/card'
 
 interface CodeSamplesProps {
@@ -13,10 +14,11 @@ export function CodeSamples({
   method,
   needsPreflight,
 }: CodeSamplesProps) {
+  const { t } = useLanguage()
   return (
     <Card className="border-2 shadow-xl overflow-hidden">
       <div className="bg-gradient-to-r from-purple-500/10 via-purple-500/5 to-transparent p-5">
-        <h3 className="font-semibold text-lg">Implementation Examples</h3>
+        <h3 className="font-semibold text-lg">{t("Implementation Examples")}</h3>
       </div>
       <div className="p-6 pt-4 space-y-4">
         <div>

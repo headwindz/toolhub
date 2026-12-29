@@ -238,6 +238,10 @@ textarea {
   width: 18px;
   height: 18px;
 }
+.site-header .language-switcher svg {
+  width: 14px;
+  height: 14px;
+}
 .site-header .repository-link svg {
   width: 23px;
   height: 23px;
@@ -260,14 +264,16 @@ textarea {
   background: linear-gradient(135deg, var(--wallpaper) 50%, var(--highlight) 50%);
   box-shadow: inset 0 0 0 1px #0001;
 }
-.site-header .theme-toggle {
-  position: relative;
-  isolation: isolate;
-  width: 68px;
+.site-header :is(.theme-toggle, .language-switcher) {
   height: 36px;
   border: 1px solid #ffffff40;
   border-radius: 40px;
   background: var(--accent);
+}
+.site-header .theme-toggle {
+  position: relative;
+  isolation: isolate;
+  width: 68px;
   display: flex;
   padding: 1px;
 }
@@ -295,6 +301,10 @@ textarea {
 .dark .theme-toggle .lucide-moon {
   color: var(--ink);
 }
+.language-switcher[data-state='open'] .lucide-chevron-down {
+  transform: rotate(180deg);
+}
+.language-switcher:is(:hover, [data-state='open']),
 .theme-toggle:hover {
   border-color: var(--highlight);
 }
@@ -318,8 +328,9 @@ textarea {
   }
 }
 .switcher-trigger {
+  flex-shrink: 1;
   background: var(--accent);
-  min-width: min(36vw, 360px);
+  width: min(36vw, 360px);
   border: 1px solid var(--frost);
 }
 .switcher-trigger kbd {
@@ -822,6 +833,7 @@ body:has(.site-shell dialog[open]) {
     gap: 10px;
   }
   .switcher-trigger {
+    width: auto;
     min-width: 0;
     margin-left: auto;
   }
@@ -832,7 +844,7 @@ body:has(.site-shell dialog[open]) {
     border-radius: 18px;
   }
 }
-@media (max-width: 410px) {
+@media (max-width: 490px) {
   .site-header .repository-link {
     display: none;
   }

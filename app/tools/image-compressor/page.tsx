@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import type React from 'react'
 
 import { ToolLayout } from '@/components/tool-layout'
@@ -13,6 +14,7 @@ import { KnowledgeSection } from '@/components/knowledge-section'
 import guide from './knowledge.md'
 
 export default function ImageCompressorPage() {
+  const { t } = useLanguage()
   const [originalImage, setOriginalImage] = useState<string | null>(null)
   const [compressedImage, setCompressedImage] = useState<string | null>(null)
   const [originalSize, setOriginalSize] = useState<number>(0)
@@ -107,18 +109,18 @@ export default function ImageCompressorPage() {
     >
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
-          <h2 className="font-semibold text-lg mb-4">Upload Image</h2>
+          <h2 className="font-semibold text-lg mb-4">{t("Upload Image")}</h2>
           <div className="space-y-4">
             <div className="border-dashed rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-40 lg:min-h-60 p-4 transition-colors items-center justify-center hover:border-muted-foreground/50">
               {originalImage ? (
                 <div className="space-y-4 text-center">
                   <img
                     src={originalImage || '/placeholder.svg'}
-                    alt="Original"
+                    alt={t("Original")}
                     className="rounded-lg mx-auto max-h-[250px]"
                   />
                   <p className="text-sm text-muted-foreground">
-                    Original Size:{' '}
+                    {t("Original Size:")}{' '}
                     <span className="font-semibold">
                       {formatFileSize(originalSize)}
                     </span>
@@ -128,10 +130,10 @@ export default function ImageCompressorPage() {
                 <label className="cursor-pointer text-center">
                   <Upload className="mx-auto h-12 text-muted-foreground mb-4 w-12" />
                   <p className="font-medium text-sm mb-2">
-                    Click to upload an image
+                    {t("Click to upload an image")}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    PNG, JPG, JPEG up to 10MB
+                    {t("PNG, JPG, JPEG up to 10MB")}
                   </p>
                   <input
                     type="file"
@@ -146,7 +148,7 @@ export default function ImageCompressorPage() {
             {originalImage && (
               <>
                 <div className="space-y-2">
-                  <Label>Quality: {quality[0]}%</Label>
+                  <Label>{t("Quality:")} {quality[0]}%</Label>
                   <Slider
                     value={quality}
                     onValueChange={setQuality}
@@ -165,10 +167,10 @@ export default function ImageCompressorPage() {
                   {isCompressing ? (
                     <>
                       <Loader2 className="h-4 mr-2 animate-spin w-4" />
-                      Compressing...
+                      {t("Compressing...")}
                     </>
                   ) : (
-                    'Compress Image'
+                    t("Compress Image")
                   )}
                 </Button>
 
@@ -179,7 +181,7 @@ export default function ImageCompressorPage() {
                   size="lg"
                 >
                   <X className="h-4 mr-2 w-4" />
-                  Clear Image
+                  {t("Clear Image")}
                 </Button>
               </>
             )}
@@ -187,32 +189,32 @@ export default function ImageCompressorPage() {
         </Card>
 
         <Card className="p-6">
-          <h2 className="font-semibold text-lg mb-4">Compressed Result</h2>
+          <h2 className="font-semibold text-lg mb-4">{t("Compressed Result")}</h2>
           <div className="space-y-4">
             <div className="rounded-lg flex bg-muted/5 border-2 border-muted-foreground/25 min-h-40 lg:min-h-60 p-4 items-center justify-center">
               {compressedImage ? (
                 <div className="space-y-4 text-center">
                   <img
                     src={compressedImage || '/placeholder.svg'}
-                    alt="Compressed"
+                    alt={t("Compressed")}
                     className="rounded-lg mx-auto max-h-[250px]"
                   />
                   <div className="space-y-1">
                     <p className="text-sm text-muted-foreground">
-                      Compressed Size:{' '}
+                      {t("Compressed Size:")}{' '}
                       <span className="font-semibold text-green-600">
                         {formatFileSize(compressedSize)}
                       </span>
                     </p>
                     <p className="font-semibold text-sm text-green-600">
-                      Saved {savings}%
+                      {t("Saved")} {savings}%
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="text-center text-muted-foreground">
                   <ImageIcon className="mx-auto h-12 mb-4 opacity-50 w-12" />
-                  <p className="text-sm">Compressed image will appear here</p>
+                  <p className="text-sm">{t("Compressed image will appear here")}</p>
                 </div>
               )}
             </div>
@@ -225,7 +227,7 @@ export default function ImageCompressorPage() {
                 variant="default"
               >
                 <Download className="h-4 mr-2 w-4" />
-                Download Compressed Image
+                {t("Download Compressed Image")}
               </Button>
             )}
           </div>

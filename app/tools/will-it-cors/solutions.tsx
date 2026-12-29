@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Card } from '@/components/ui/card'
 import { CheckCircle2 } from 'lucide-react'
 
@@ -7,6 +8,7 @@ interface SolutionsProps {
 }
 
 export function Solutions({ solutions, responseHeaders }: SolutionsProps) {
+  const { t } = useLanguage()
   if (solutions.length === 0) return null
 
   return (
@@ -14,13 +16,13 @@ export function Solutions({ solutions, responseHeaders }: SolutionsProps) {
       <div className="bg-gradient-to-r from-green-500/10 via-green-500/5 to-transparent p-5">
         <h3 className="font-semibold text-lg flex items-center gap-2">
           <CheckCircle2 className="h-5 w-5 text-green-500" />
-          Server Configuration Required
+          {t("Server Configuration Required")}
         </h3>
       </div>
       <div className="p-6 pt-4 space-y-4">
         <div>
           <h4 className="font-semibold mb-2">
-            The server must include these headers:
+            {t("The server must include these headers:")}
           </h4>
           <ul className="space-y-2 mb-4">
             {solutions.map((solution, index) => (
@@ -35,7 +37,7 @@ export function Solutions({ solutions, responseHeaders }: SolutionsProps) {
         {responseHeaders.length > 0 && (
           <div>
             <h4 className="font-semibold mb-2">
-              Response Headers (Actual Request):
+              {t("Response Headers (Actual Request):")}
             </h4>
             <pre className="bg-muted p-4 rounded-lg text-sm overflow-x-auto">
               {responseHeaders.join('\n')}

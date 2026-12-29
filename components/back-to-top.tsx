@@ -1,11 +1,13 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ArrowUp } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 export function BackToTop() {
+  const { t } = useLanguage()
   const pathname = usePathname()
   const [visible, setVisible] = useState(false)
 
@@ -42,8 +44,8 @@ export function BackToTop() {
       type="button"
       size="icon"
       className="back-to-top"
-      aria-label="Back to top"
-      title="Back to top"
+      aria-label={t("Back to top")}
+      title={t("Back to top")}
       onClick={goToTop}
     >
       <ArrowUp aria-hidden />

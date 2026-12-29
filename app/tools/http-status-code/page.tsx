@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -7,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Activity, Search } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import { KnowledgeSection } from '@/components/knowledge-section'
+import { explanations } from './chinese'
 import guide from './knowledge.md'
 
 type StatusCode = {
@@ -623,13 +625,20 @@ const getCategoryLabel = (category: StatusCode['category']) => {
 }
 
 export default function HTTPStatusCodePage() {
+  const { t, zh } = useLanguage()
   const [search, setSearch] = useState('')
 
   const filteredCodes = useMemo(() => {
     const searchLower = search.toLowerCase().trim()
-    if (!searchLower) return statusCodes
+    const codes = zh ? statusCodes.map((status) => {
+      const translation = explanations[status.code]
+      if (!translation) return status
+      const [description, example] = translation
+      return { ...status, description, useCases: [example] }
+    }) : statusCodes
+    if (!searchLower) return codes
 
-    return statusCodes.filter((code) => {
+    return codes.filter((code) => {
       return (
         code.code.toString().includes(searchLower) ||
         code.name.toLowerCase().includes(searchLower) ||
@@ -639,7 +648,7 @@ export default function HTTPStatusCodePage() {
         )
       )
     })
-  }, [search])
+  }, [search, zh])
 
   const groupedCodes = useMemo(() => {
     const groups: Record<StatusCode['category'], StatusCode[]> = {
@@ -669,7 +678,7 @@ export default function HTTPStatusCodePage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search by code, name, or description..."
+            placeholder={t("Search by code, name, or description...")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-10 border-2 shadow-sm text-base h-12"
@@ -677,8 +686,8 @@ export default function HTTPStatusCodePage() {
         </div>
         {search && (
           <p className="text-sm text-muted-foreground mt-3">
-            Found {filteredCodes.length} status code
-            {filteredCodes.length !== 1 ? 's' : ''}
+            {t("Found")} {filteredCodes.length} {t("status code")}
+            {!zh && filteredCodes.length !== 1 ? 's' : ''}
           </p>
         )}
       </Card>
@@ -696,7 +705,7 @@ export default function HTTPStatusCodePage() {
                     <Badge
                       className={`${getCategoryColor(category)} border text-sm px-3 py-1`}
                     >
-                      {getCategoryLabel(category)}
+                      {t(getCategoryLabel(category))}
                     </Badge>
                   </h2>
                 </div>
@@ -723,7 +732,7 @@ export default function HTTPStatusCodePage() {
                           {statusCode.useCases.length > 0 && (
                             <div>
                               <p className="text-xs font-semibold text-muted-foreground mb-2">
-                                Common Use Cases:
+                                {t("Common Use Cases:")}
                               </p>
                               <ul className="text-sm space-y-1">
                                 {statusCode.useCases.map((useCase, index) => (
@@ -756,10 +765,10 @@ export default function HTTPStatusCodePage() {
       {filteredCodes.length === 0 && (
         <Card className="border-2 border-dashed p-12 text-center">
           <p className="text-muted-foreground text-lg">
-            No status codes found matching &quot;{search}&quot;
+            {t("No status codes found matching \"")}{search}{t("\"")}
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            Try searching by code number, name, or description
+            {t("Try searching by code number, name, or description")}
           </p>
         </Card>
       )}

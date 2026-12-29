@@ -2,6 +2,9 @@
 
 import { CommonCollapsible } from '@/components/common-collapsible'
 import { Card } from '@/components/ui/card'
+import { useLanguage } from '@/components/language'
+import { guides } from '@/constants/guides'
+import { usePathname } from 'next/navigation'
 import { memo } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -42,6 +45,17 @@ export const KnowledgeSection = memo(function KnowledgeSection({
 }: {
   markdown: string
 }) {
+  const { zh } = useLanguage()
+  const guide = guides[usePathname()]
+  if (zh && guide) {
+    return (
+      <Card className="tool-guide overflow-hidden">
+        <CommonCollapsible defaultOpen title="使用指南">
+          <p className="tool-guide-content text-sm p-4 sm:p-6">{guide}</p>
+        </CommonCollapsible>
+      </Card>
+    )
+  }
   const [heading, , description, ...body] = markdown.trim().split(/\r?\n/)
   const title = heading.replace(/^# +/, '')
 

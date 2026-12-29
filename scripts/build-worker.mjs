@@ -11,6 +11,7 @@ const urls = [
   ...assets,
   '/manifest.webmanifest',
   '/favicon.svg',
+  '/icon.svg',
   '/folds.webp',
   '/icon-180.png',
   '/icon-192.png',

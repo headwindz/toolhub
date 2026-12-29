@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -22,6 +23,7 @@ declare global {
 }
 
 export function Desktop({ children }: { children: React.ReactNode }) {
+  const { t } = useLanguage()
   const router = useRouter()
   const [panel, setPanel] = useState<Panel>()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -65,15 +67,15 @@ export function Desktop({ children }: { children: React.ReactNode }) {
         className="desktop-settings"
       >
         <label id="shortcut-label" htmlFor="shortcut">
-          Launcher shortcut
+          {t("Launcher shortcut")}
         </label>
         <p className="text-muted-foreground text-sm">
-          Press a modifier with a letter, digit or Space.
+          {t("Press a modifier with a letter, digit or Space.")}
         </p>
         <Input
           id="shortcut"
           readOnly
-          placeholder="Press a shortcut"
+          placeholder={t("Press a shortcut")}
           value={shortcut.replace('Alt', 'Option').replaceAll('+', ' + ')}
           onKeyDown={(event) => {
             if (['Tab', 'Escape', 'Enter'].includes(event.key)) return
@@ -110,7 +112,7 @@ export function Desktop({ children }: { children: React.ReactNode }) {
         )}
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => dialog.current?.close()}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             disabled={!shortcut || !!error}
@@ -122,7 +124,7 @@ export function Desktop({ children }: { children: React.ReactNode }) {
               else dialog.current?.close()
             }}
           >
-            Save
+            {t("Save")}
           </Button>
         </div>
       </dialog>

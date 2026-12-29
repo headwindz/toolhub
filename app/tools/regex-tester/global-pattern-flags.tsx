@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 
@@ -17,9 +18,10 @@ export function GlobalPatternFlags({
   flags: Record<string, boolean>
   toggleFlag: (flag: keyof typeof flagsDescriptions) => void
 }) {
+  const { t } = useLanguage()
   return (
     <div className="space-y-2">
-      <Label className="font-semibold">Flags</Label>
+      <Label className="font-semibold">{t("Flags")}</Label>
       <div className="grid gap-3 grid-cols-2 md:grid-cols-3">
         {Object.entries(flagsDescriptions).map(([flag, description]) => (
           <div key={flag} className="flex space-x-2 items-start">
@@ -37,7 +39,7 @@ export function GlobalPatternFlags({
               >
                 {flag}
               </label>
-              <p className="text-xs text-muted-foreground">{description}</p>
+              <p className="text-xs text-muted-foreground">{t(description)}</p>
             </div>
           </div>
         ))}

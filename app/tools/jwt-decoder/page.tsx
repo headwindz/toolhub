@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { CopyButton } from '@/components/copy-button'
 import { ToolLayout } from '@/components/tool-layout'
 import { Card } from '@/components/ui/card'
@@ -19,6 +20,7 @@ interface DecodedJWT {
 }
 
 export default function JwtDecoderPage() {
+  const { t } = useLanguage()
   const [token, setToken] = useState('')
   const [decoded, setDecoded] = useState<DecodedJWT | null>(null)
   const [error, setError] = useState('')
@@ -111,7 +113,7 @@ export default function JwtDecoderPage() {
         <div className="space-y-4 p-6">
           <div>
             <Label htmlFor="jwt-input" className="font-semibold mb-2 block">
-              Enter JWT Token
+              {t("Enter JWT Token")}
             </Label>
             <Textarea
               id="jwt-input"
@@ -124,7 +126,7 @@ export default function JwtDecoderPage() {
 
           {error && (
             <div className="border rounded-lg bg-destructive/10 border-destructive/20 text-destructive p-4">
-              <p className="font-medium text-sm">{error}</p>
+              <p className="font-medium text-sm">{t(error)}</p>
             </div>
           )}
         </div>
@@ -135,7 +137,7 @@ export default function JwtDecoderPage() {
           <Card className="border-2 overflow-hidden">
             <div className="bg-gradient-to-r border-b from-blue-500/10 to-purple-500/10 p-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Header</h3>
+                <h3 className="font-semibold">{t("Header")}</h3>
                 <CopyButton text={decoded.headerRaw} className="h-8" />
               </div>
             </div>
@@ -150,7 +152,7 @@ export default function JwtDecoderPage() {
                 <div className="space-y-2 mt-4">
                   <div className="flex gap-2">
                     <span className="text-muted-foreground text-sm">
-                      Algorithm:
+                      {t("Algorithm:")}
                     </span>
                     <span className="font-mono text-sm">
                       {decoded.header.alg as string}
@@ -159,7 +161,7 @@ export default function JwtDecoderPage() {
                   {decoded.header.typ && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Type:
+                        {t("Type:")}
                       </span>
                       <span className="font-mono text-sm">
                         {decoded.header.typ as string}
@@ -174,7 +176,7 @@ export default function JwtDecoderPage() {
           <Card className="border-2 overflow-hidden">
             <div className="bg-gradient-to-r border-b from-blue-500/10 to-purple-500/10 p-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Payload</h3>
+                <h3 className="font-semibold">{t("Payload")}</h3>
                 <CopyButton text={decoded.payloadRaw} className="h-8" />
               </div>
             </div>
@@ -190,7 +192,7 @@ export default function JwtDecoderPage() {
                   {decoded.payload.iss && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Issuer (iss):
+                        {t("Issuer (iss):")}
                       </span>
                       <span className="font-mono text-sm">
                         {decoded.payload.iss as string}
@@ -200,7 +202,7 @@ export default function JwtDecoderPage() {
                   {decoded.payload.sub && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Subject (sub):
+                        {t("Subject (sub):")}
                       </span>
                       <span className="font-mono text-sm">
                         {decoded.payload.sub as string}
@@ -210,7 +212,7 @@ export default function JwtDecoderPage() {
                   {decoded.payload.aud && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Audience (aud):
+                        {t("Audience (aud):")}
                       </span>
                       <span className="font-mono text-sm">
                         {Array.isArray(decoded.payload.aud)
@@ -222,7 +224,7 @@ export default function JwtDecoderPage() {
                   {decoded.payload.exp && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Expires (exp):
+                        {t("Expires (exp):")}
                       </span>
                       <span className="font-mono text-sm">
                         {formatTimestamp(decoded.payload.exp as number)}
@@ -232,7 +234,7 @@ export default function JwtDecoderPage() {
                   {decoded.payload.iat && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Issued At (iat):
+                        {t("Issued At (iat):")}
                       </span>
                       <span className="font-mono text-sm">
                         {formatTimestamp(decoded.payload.iat as number)}
@@ -242,7 +244,7 @@ export default function JwtDecoderPage() {
                   {decoded.payload.nbf && (
                     <div className="flex gap-2">
                       <span className="text-muted-foreground text-sm">
-                        Not Before (nbf):
+                        {t("Not Before (nbf):")}
                       </span>
                       <span className="font-mono text-sm">
                         {formatTimestamp(decoded.payload.nbf as number)}
@@ -257,7 +259,7 @@ export default function JwtDecoderPage() {
           <Card className="border-2 overflow-hidden">
             <div className="bg-gradient-to-r border-b from-blue-500/10 to-purple-500/10 p-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Signature</h3>
+                <h3 className="font-semibold">{t("Signature")}</h3>
                 <CopyButton text={decoded.signature} className="h-8" />
               </div>
             </div>
@@ -268,8 +270,7 @@ export default function JwtDecoderPage() {
                 </code>
               </div>
               <p className="mt-4 text-muted-foreground text-sm">
-                ⚠️ The signature is not verified. To verify the signature, you
-                need the secret key or public key used to sign the token.
+                {t("⚠️ The signature is not verified. To verify the signature, you need the secret key or public key used to sign the token.")}
               </p>
             </div>
           </Card>

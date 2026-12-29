@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { InfoCard } from "@/app/tools/ip-lookup/info-card";
 import { ToolLayout } from "@/components/tool-layout";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ interface UAInfo {
 }
 
 export default function UserAgentPage() {
+  const { t } = useLanguage()
   const [uaInfo, setUaInfo] = useState<UAInfo | null>(null);
   const [customUA, setCustomUA] = useState("");
   const [currentUA, setCurrentUA] = useState("");
@@ -187,10 +189,10 @@ export default function UserAgentPage() {
         <div className="space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:gap-3 sm:items-end">
             <div className="space-y-2 flex-1">
-              <Label htmlFor="custom-ua">Custom User Agent</Label>
+              <Label htmlFor="custom-ua">{t("Custom User Agent")}</Label>
               <Input
                 id="custom-ua"
-                placeholder="Enter a custom user agent string to analyze..."
+                placeholder={t("Enter a custom user agent string to analyze...")}
                 value={customUA}
                 onChange={(e) => {
                   setCustomUA(e.target.value);
@@ -209,13 +211,13 @@ export default function UserAgentPage() {
                 className="gap-2"
               >
                 <Search className="h-4 w-4" />
-                Analyze
+                {t("Analyze")}
               </Button>
             </div>
           </div>
           {error && (
             <div className="border rounded-md bg-destructive/10 border-destructive/20 text-sm text-destructive p-3">
-              {error}
+              {t(error)}
             </div>
           )}
           <Button
@@ -224,7 +226,7 @@ export default function UserAgentPage() {
             className="w-full gap-2 sm:w-auto"
           >
             <Chrome className="h-4 w-4" />
-            Test My User Agent
+            {t("Test My User Agent")}
           </Button>
         </div>
       </Card>
@@ -239,10 +241,10 @@ export default function UserAgentPage() {
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">
-                    Your Device
+                    {t("Your Device")}
                   </div>
                   <div className="font-bold text-xl">
-                    {uaInfo?.browser} on {uaInfo?.os}
+                    {uaInfo?.browser} {t("on")} {uaInfo?.os}
                   </div>
                 </div>
               </div>
@@ -253,41 +255,41 @@ export default function UserAgentPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <InfoCard
                 icon={Chrome}
-                label="Browser"
+                label={t("Browser")}
                 value={uaInfo?.browser}
                 subtitle={`Version ${uaInfo?.browserVersion}`}
               />
 
               <InfoCard
                 icon={Globe}
-                label="Operating System"
+                label={t("Operating System")}
                 value={uaInfo?.os}
                 subtitle={`Platform: ${uaInfo?.platform}`}
               />
 
               <InfoCard
                 icon={DeviceIcon}
-                label="Device Type"
+                label={t("Device Type")}
                 value={uaInfo?.device}
                 subtitle={`Resolution: ${uaInfo?.screenResolution}`}
               />
 
               <InfoCard
                 icon={Code}
-                label="Rendering Engine"
+                label={t("Rendering Engine")}
                 value={uaInfo?.engine}
               />
 
               <InfoCard
                 icon={Globe}
-                label="Language"
+                label={t("Language")}
                 value={uaInfo?.language}
                 subtitle={`Cookies: ${uaInfo?.cookiesEnabled ? "Enabled" : "Disabled"}`}
               />
 
               <InfoCard
                 icon={Monitor}
-                label="Viewport"
+                label={t("Viewport")}
                 value={uaInfo?.viewport}
                 subtitle={`DNT: ${uaInfo?.doNotTrack}`}
                 valueClassName="font-mono"

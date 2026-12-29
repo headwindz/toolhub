@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import type React from 'react'
 
 import { CopyButton } from '@/components/copy-button'
@@ -24,6 +25,7 @@ import { KnowledgeSection } from '@/components/knowledge-section'
 import guide from './knowledge.md'
 
 export default function SvgPreviewPage() {
+  const { t } = useLanguage()
   const [svgCode, setSvgCode] = useState<string>('')
   const [error, setError] = useState<string>('')
   const [fileName, setFileName] = useState<string>('')
@@ -218,13 +220,13 @@ export default function SvgPreviewPage() {
         <Card className="border-2 overflow-hidden">
           <div className="space-y-4 p-6">
             <div className="flex items-center justify-between">
-              <Label className="font-semibold">SVG Code</Label>
+              <Label className="font-semibold">{t("SVG Code")}</Label>
               <div className="flex gap-2">
                 <label>
                   <Button variant="outline" size="sm" asChild>
                     <span>
                       <Upload className="h-4 mr-2 w-4" />
-                      Upload
+                      {t("Upload")}
                     </span>
                   </Button>
                   <input
@@ -254,13 +256,13 @@ export default function SvgPreviewPage() {
               value={svgCode}
               onChange={(e) => setSvgCode(e.target.value)}
               className="font-mono text-sm min-h-44 lg:min-h-72"
-              placeholder="Paste your SVG code here or upload an SVG file..."
+              placeholder={t("Paste your SVG code here or upload an SVG file...")}
             />
 
             {error && (
               <div className="border rounded-lg bg-red-500/10 border-red-500/50 p-3">
                 <p className="font-medium text-sm text-red-600 dark:text-red-400">
-                  {error}
+                  {t(error)}
                 </p>
               </div>
             )}
@@ -268,7 +270,7 @@ export default function SvgPreviewPage() {
             {svgCode && !error && svgDimensions && (
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>
-                  Dimensions: {svgDimensions.width} × {svgDimensions.height}
+                  {t("Dimensions:")} {svgDimensions.width} × {svgDimensions.height}
                 </span>
                 <CopyButton text={svgCode} />
               </div>
@@ -280,7 +282,7 @@ export default function SvgPreviewPage() {
         <Card className="border-2 overflow-hidden">
           <div className="space-y-4 p-6">
             <div className="flex items-center justify-between">
-              <Label className="font-semibold">Preview</Label>
+              <Label className="font-semibold">{t("Preview")}</Label>
               {svgCode && !error && (
                 <div className="flex gap-2">
                   <Button onClick={downloadSvg} variant="outline" size="sm">
@@ -324,7 +326,7 @@ export default function SvgPreviewPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Label className="text-sm">Background:</Label>
+                  <Label className="text-sm">{t("Background:")}</Label>
                   <input
                     type="color"
                     value={backgroundColor}
@@ -366,7 +368,7 @@ export default function SvgPreviewPage() {
                   <p className="text-sm">
                     {error
                       ? 'Fix errors to see preview'
-                      : 'Paste or upload SVG code to preview'}
+                      : t('Paste or upload SVG code to preview')}
                   </p>
                 </div>
               )}

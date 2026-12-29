@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -12,6 +13,7 @@ import { KnowledgeSection } from '@/components/knowledge-section'
 import guide from './knowledge.md'
 
 export default function IpLookupPage() {
+  const { t } = useLanguage()
   const [ipAddress, setIpAddress] = useState('')
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<any>(null)
@@ -102,16 +104,16 @@ export default function IpLookupPage() {
     >
       <Card className="border-2 overflow-hidden">
         <div className="space-y-4 p-6">
-          {offline && <p role="status">IP lookup requires an internet connection.</p>}
+          {offline && <p role="status">{t("IP lookup requires an internet connection.")}</p>}
           <div>
             <Label htmlFor="ip-input" className="font-semibold mb-2 block">
-              IP Address to Lookup
+              {t("IP Address to Lookup")}
             </Label>
             <div className="flex gap-2">
               <Input
                 disabled={offline}
                 id="ip-input"
-                placeholder="Enter IP address (e.g., 8.8.8.8)"
+                placeholder={t("Enter IP address (e.g., 8.8.8.8)")}
                 value={ipAddress}
                 onChange={(e) => setIpAddress(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && lookupIp()}
@@ -119,7 +121,7 @@ export default function IpLookupPage() {
               />
               <Button onClick={lookupIp} disabled={loading || offline} className="gap-2">
                 {loading && <Loader2 className="h-4 animate-spin w-4" />}
-                {loading ? 'Looking up...' : 'Lookup'}
+                {loading ? t("Looking up...") : t("Lookup")}
               </Button>
             </div>
           </div>
@@ -130,14 +132,14 @@ export default function IpLookupPage() {
             className="w-full gap-2"
           >
             <Globe className="h-4 w-4" />
-            Detect My IP
+            {t("Detect My IP")}
           </Button>
         </div>
 
         {error && (
           <div className="border-t bg-red-500/10 p-4">
             <p className="font-medium text-sm text-red-600 dark:text-red-400">
-              {error}
+              {t(error)}
             </p>
           </div>
         )}
@@ -147,7 +149,7 @@ export default function IpLookupPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <InfoCard
                 icon={Globe}
-                label="Location"
+                label={t("Location")}
                 value={result.country_name}
                 subtitle={
                   result.city &&
@@ -157,7 +159,7 @@ export default function IpLookupPage() {
 
               <InfoCard
                 icon={MapPin}
-                label="Coordinates"
+                label={t("Coordinates")}
                 value={`${result.latitude}, ${result.longitude}`}
                 valueClassName="font-mono"
                 subtitle={result.postal && `Postal: ${result.postal}`}
@@ -165,7 +167,7 @@ export default function IpLookupPage() {
 
               <InfoCard
                 icon={Clock}
-                label="Timezone"
+                label={t("Timezone")}
                 value={result.timezone || 'N/A'}
                 subtitle={
                   currentTime && (
@@ -176,14 +178,14 @@ export default function IpLookupPage() {
 
               <InfoCard
                 icon={Building2}
-                label="ISP"
+                label={t("ISP")}
                 value={result.org || 'N/A'}
                 valueClassName="break-words"
               />
 
               <InfoCard
                 icon={Network}
-                label="ASN"
+                label={t("ASN")}
                 value={result.asn || 'N/A'}
                 valueClassName="font-mono"
               />
@@ -192,7 +194,7 @@ export default function IpLookupPage() {
             <Card className="bg-secondary/50 border-0 p-4 overflow-hidden">
               <div className="flex mb-3 gap-3 items-start">
                 <MapPin className="h-5 text-primary w-5" />
-                <div className="font-semibold text-sm">Location Map</div>
+                <div className="font-semibold text-sm">{t("Location Map")}</div>
               </div>
               <div className="border rounded-lg overflow-hidden">
                 <iframe

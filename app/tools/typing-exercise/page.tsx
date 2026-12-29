@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from "@/components/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -47,6 +48,7 @@ const SAMPLE_TEXTS = {
 type Difficulty = keyof typeof SAMPLE_TEXTS;
 
 export default function TypingExercisePage() {
+  const { t } = useLanguage()
   const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [targetText, setTargetText] = useState("");
   const [userInput, setUserInput] = useState("");
@@ -148,7 +150,7 @@ export default function TypingExercisePage() {
       <Card className="border-2 p-6">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label className="font-semibold text-base">Select Difficulty</Label>
+            <Label className="font-semibold text-base">{t("Select Difficulty")}</Label>
             <Button
               onClick={generateNewText}
               variant="outline"
@@ -156,7 +158,7 @@ export default function TypingExercisePage() {
               className="gap-2"
             >
               <RotateCcw className="h-4 w-4" />
-              New Text
+              {t("New Text")}
             </Button>
           </div>
 
@@ -165,10 +167,10 @@ export default function TypingExercisePage() {
             onValueChange={(value) => setDifficulty(value as Difficulty)}
           >
             <TabsList className="w-full grid grid-cols-4">
-              <TabsTrigger value="easy">Easy</TabsTrigger>
-              <TabsTrigger value="medium">Medium</TabsTrigger>
-              <TabsTrigger value="hard">Hard</TabsTrigger>
-              <TabsTrigger value="code">Code</TabsTrigger>
+              <TabsTrigger value="easy">{t("Easy")}</TabsTrigger>
+              <TabsTrigger value="medium">{t("Medium")}</TabsTrigger>
+              <TabsTrigger value="hard">{t("Hard")}</TabsTrigger>
+              <TabsTrigger value="code">{t("Code")}</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -186,7 +188,7 @@ export default function TypingExercisePage() {
                 <Timer className="h-5 text-blue-500 w-5" />
               </div>
               <div>
-                <div className="text-sm text-muted-foreground">Time</div>
+                <div className="text-sm text-muted-foreground">{t("Time")}</div>
                 <div className="font-bold text-xl">{stats.timeElapsed}s</div>
               </div>
             </div>
@@ -198,7 +200,7 @@ export default function TypingExercisePage() {
                 <TrendingUp className="h-5 text-green-500 w-5" />
               </div>
               <div>
-                <div className="text-sm text-muted-foreground">WPM</div>
+                <div className="text-sm text-muted-foreground">{t("WPM")}</div>
                 <div className="font-bold text-xl">{stats.wpm}</div>
               </div>
             </div>
@@ -210,7 +212,7 @@ export default function TypingExercisePage() {
                 <Target className="h-5 text-purple-500 w-5" />
               </div>
               <div>
-                <div className="text-sm text-muted-foreground">Accuracy</div>
+                <div className="text-sm text-muted-foreground">{t("Accuracy")}</div>
                 <div className="font-bold text-xl">{stats.accuracy}%</div>
               </div>
             </div>
@@ -224,7 +226,7 @@ export default function TypingExercisePage() {
           {/* Target Text Display */}
           <div className="rounded-lg bg-secondary/30 border-2 p-6">
             <Label className="font-semibold text-sm mb-3 block">
-              Type this text:
+              {t("Type this text:")}
             </Label>
             <div
               className={`font-mono text-lg leading-relaxed ${
@@ -241,14 +243,14 @@ export default function TypingExercisePage() {
 
           {/* Input Area */}
           <div className="space-y-2">
-            <Label htmlFor="typing-input">Your typing:</Label>
+            <Label htmlFor="typing-input">{t("Your typing:")}</Label>
             <textarea
               ref={inputRef}
               id="typing-input"
               value={userInput}
               onChange={(e) => handleInputChange(e.target.value)}
               disabled={isFinished}
-              placeholder="Start typing here..."
+              placeholder={t("Start typing here...")}
               className={`w-full rounded-lg border-2 bg-background p-4 font-mono text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary ${
                 difficulty === "code" ? "text-base" : ""
               } ${isFinished ? "bg-green-500/5 border-green-500" : ""}`}
@@ -263,7 +265,7 @@ export default function TypingExercisePage() {
           {/* Progress */}
           <div className="space-y-2">
             <div className="flex text-sm items-center justify-between">
-              <span className="text-muted-foreground">Progress</span>
+              <span className="text-muted-foreground">{t("Progress")}</span>
               <span className="font-semibold">
                 {userInput.length} / {targetText.length}
               </span>
@@ -289,11 +291,10 @@ export default function TypingExercisePage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-lg mb-2 text-green-600 dark:text-green-400">
-                    Congratulations! 🎉
+                    {t("Congratulations! 🎉")}
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    You completed the exercise in {stats.timeElapsed} seconds
-                    with {stats.wpm} WPM and {stats.accuracy}% accuracy!
+                    {t("You completed the exercise in")} {stats.timeElapsed} {t("seconds with")} {stats.wpm} {t("WPM and")} {stats.accuracy}{t("% accuracy!")}
                   </p>
                   <Button
                     onClick={generateNewText}
@@ -301,7 +302,7 @@ export default function TypingExercisePage() {
                     size="sm"
                   >
                     <RotateCcw className="h-4 w-4" />
-                    Try Another
+                    {t("Try Another")}
                   </Button>
                 </div>
               </div>

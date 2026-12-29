@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { CopyButton } from "@/components/copy-button";
 import { ToolLayout } from "@/components/tool-layout";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ interface TreeNodeProps {
 }
 
 function TreeNode({ data, name, level = 0, isLast = true }: TreeNodeProps) {
+  const { t } = useLanguage()
   const [isExpanded, setIsExpanded] = useState(level < 2); // Auto-expand first 2 levels
 
   const isObject =
@@ -46,7 +48,7 @@ function TreeNode({ data, name, level = 0, isLast = true }: TreeNodeProps) {
   const renderValue = (value: JSONValue) => {
     if (value === null) return <span className="text-gray-500">null</span>;
     if (typeof value === "string")
-      return <span className={getValueColor(value)}>"{value}"</span>;
+      return <span className={getValueColor(value)}>{t("\"")}{value}{t("\"")}</span>;
     return <span className={getValueColor(value)}>{String(value)}</span>;
   };
 
@@ -193,6 +195,7 @@ function TreeNode({ data, name, level = 0, isLast = true }: TreeNodeProps) {
 }
 
 export default function JSONViewerPage() {
+  const { t } = useLanguage()
   const [input, setInput] = useState("");
   const [parsedData, setParsedData] = useState<JSONValue | null>(null);
   const [error, setError] = useState("");
@@ -259,7 +262,7 @@ export default function JSONViewerPage() {
       <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
         <Card className="min-w-0 p-3 sm:p-4">
           <label htmlFor="json-input" className="font-semibold text-sm">
-            Input JSON
+            {t("Input JSON")}
           </label>
           <div>
             <Textarea
@@ -280,7 +283,7 @@ export default function JSONViewerPage() {
                 className="flex-1 min-w-0 px-2"
               >
                 <Eye className="size-4" />
-                View tree
+                {t("View tree")}
               </Button>
               <Button
                 onClick={loadSample}
@@ -289,12 +292,12 @@ export default function JSONViewerPage() {
                 className="bg-transparent px-3"
               >
                 <FileJson className="size-4" />
-                Sample
+                {t("Sample")}
               </Button>
             </div>
             {error && (
               <div className="border rounded-lg bg-destructive/10 border-destructive/50 mt-3 p-3">
-                <p className="font-medium text-sm text-destructive">{error}</p>
+                <p className="font-medium text-sm text-destructive">{t(error)}</p>
               </div>
             )}
           </div>
@@ -302,7 +305,7 @@ export default function JSONViewerPage() {
 
         <Card className="min-w-0 p-3 sm:p-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-sm">Tree view</h2>
+            <h2 className="font-semibold text-sm">{t("Tree view")}</h2>
             {parsedData && (
               <CopyButton text={JSON.stringify(parsedData, null, 2)} />
             )}
@@ -314,7 +317,7 @@ export default function JSONViewerPage() {
           ) : (
             <div className="flex flex-1 gap-2 rounded-lg bg-muted/40 min-h-16 items-center justify-center text-sm text-muted-foreground">
               <Eye className="size-4" />
-              <p>Your JSON tree will appear here.</p>
+              <p>{t("Your JSON tree will appear here.")}</p>
             </div>
           )}
         </Card>

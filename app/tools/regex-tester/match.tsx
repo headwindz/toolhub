@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Badge } from '@/components/ui/badge'
 import { CopyButton } from '@/components/copy-button'
 
@@ -14,6 +15,7 @@ export function Match({
   match: { text: string; index: number; groups: string[] }
   idx: number
 }) {
+  const { t } = useLanguage()
   return (
     <div
       key={`${index}-${idx}`}
@@ -21,9 +23,9 @@ export function Match({
     >
       <div className="space-y-2 flex-1">
         <div className="flex gap-2 items-center">
-          <Badge variant="secondary">Match {idx + 1}</Badge>
+          <Badge variant="secondary">{t("Match")} {idx + 1}</Badge>
           <span className="text-xs text-muted-foreground">
-            Position: {index}
+            {t("Position:")} {index}
           </span>
         </div>
         <div className="flex gap-2 items-center">
@@ -37,7 +39,7 @@ export function Match({
       {groups.length > 0 && (
         <div className="border-t space-y-2 pt-2">
           <p className="font-semibold text-xs text-muted-foreground">
-            Captured Groups ({groups.length})
+            {t("Captured Groups (")}{groups.length})
           </p>
           <div className="space-y-1">
             {groups.map((group, groupIdx) => (

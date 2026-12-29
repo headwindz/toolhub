@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -37,6 +38,7 @@ const SIMPLE_HEADERS = [
 ]
 
 export default function WillItCORSPage() {
+  const { t } = useLanguage()
   const [sourceURL, setSourceURL] = useState('')
   const [targetURL, setTargetURL] = useState('')
   const [method, setMethod] = useState('GET')
@@ -106,7 +108,7 @@ export default function WillItCORSPage() {
             <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5">
               <h3 className="font-semibold text-lg flex items-center gap-2">
                 <XCircle className="h-5 w-5 text-amber-500" />
-                CORS Considerations
+                {t("CORS Considerations")}
               </h3>
             </div>
             <div className="p-6 pt-4">
@@ -126,11 +128,11 @@ export default function WillItCORSPage() {
         {preflightHeaders.length > 0 && (
           <Card className="border-2 shadow-xl overflow-hidden">
             <div className="bg-gradient-to-r from-blue-500/10 via-blue-500/5 to-transparent p-5">
-              <h3 className="font-semibold text-lg">Preflight Request</h3>
+              <h3 className="font-semibold text-lg">{t("Preflight Request")}</h3>
             </div>
             <div className="p-6 pt-4">
               <Badge className="mb-3 bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 border">
-                OPTIONS Request
+                {t("OPTIONS Request")}
               </Badge>
               <pre className="bg-muted p-4 rounded-lg text-sm overflow-x-auto">
                 {preflightHeaders.join('\n')}
@@ -310,12 +312,12 @@ export default function WillItCORSPage() {
       badges={[{ label: 'CORS Analyzer' }]}
     >
       <Card className="border-2 shadow-xl p-6 mb-6">
-        <h2 className="text-xl font-semibold mb-4">Request Configuration</h2>
+        <h2 className="text-xl font-semibold mb-4">{t("Request Configuration")}</h2>
 
         <div className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="source-url">Source URL (Your Website)</Label>
+              <Label htmlFor="source-url">{t("Source URL (Your Website)")}</Label>
               <Input
                 id="source-url"
                 type="url"
@@ -325,12 +327,12 @@ export default function WillItCORSPage() {
                 className="border-2"
               />
               <p className="text-xs text-muted-foreground">
-                The origin making the request
+                {t("The origin making the request")}
               </p>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="target-url">Target URL (API/Resource)</Label>
+              <Label htmlFor="target-url">{t("Target URL (API/Resource)")}</Label>
               <Input
                 id="target-url"
                 type="url"
@@ -340,14 +342,14 @@ export default function WillItCORSPage() {
                 className="border-2"
               />
               <p className="text-xs text-muted-foreground">
-                The API or resource you&apos;re requesting
+                {t("The API or resource you're requesting")}
               </p>
             </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2">
-              <Label htmlFor="method">HTTP Method</Label>
+              <Label htmlFor="method">{t("HTTP Method")}</Label>
               <Select
                 id="method"
                 value={method}
@@ -373,26 +375,26 @@ export default function WillItCORSPage() {
                 onChange={(e) => setContentType(e.target.value)}
                 className="border-2"
               />
-              <p className="text-xs text-muted-foreground">Optional</p>
+              <p className="text-xs text-muted-foreground">{t("Optional")}</p>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="credentials">Credentials Mode</Label>
+              <Label htmlFor="credentials">{t("Credentials Mode")}</Label>
               <Select
                 id="credentials"
                 value={credentials}
                 onChange={(e) => setCredentials(e.target.value)}
                 className="border-2"
               >
-                <option value="omit">Omit</option>
-                <option value="same-origin">Same Origin</option>
-                <option value="include">Include</option>
+                <option value="omit">{t("Omit")}</option>
+                <option value="same-origin">{t("Same Origin")}</option>
+                <option value="include">{t("Include")}</option>
               </Select>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="headers">Custom Headers (one per line)</Label>
+            <Label htmlFor="headers">{t("Custom Headers (one per line)")}</Label>
             <textarea
               id="headers"
               placeholder="Authorization: Bearer token&#10;X-Custom-Header: value"
@@ -401,13 +403,13 @@ export default function WillItCORSPage() {
               className="w-full min-h-[100px] border-2 rounded-md p-3 text-sm font-mono"
             />
             <p className="text-xs text-muted-foreground">
-              Format: Header-Name: value (one per line)
+              {t("Format: Header-Name: value (one per line)")}
             </p>
           </div>
 
           <Button onClick={analyzeCORS} size="lg" className="w-full">
             <Shield className="mr-2 h-5 w-5" />
-            Analyze CORS
+            {t("Analyze CORS")}
           </Button>
         </div>
       </Card>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -87,11 +88,11 @@ const getContrastRatio = (fg: string, bg: string): ContrastResult => {
 }
 
 export default function ColorContrastPage() {
+  const { t } = useLanguage()
   const [foreground, setForeground] = useState(defaultFg)
   const [background, setBackground] = useState(defaultBg)
-  const [sampleText, setSampleText] = useState(
-    'Accessible contrast preview text'
-  )
+  const [customText, setSampleText] = useState<string>()
+  const sampleText = customText ?? t('Accessible contrast preview text')
 
   const normalizedFg = normalizeHex(foreground)
   const normalizedBg = normalizeHex(background)
@@ -116,8 +117,8 @@ export default function ColorContrastPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="space-y-4 p-6">
           <CardHeader
-            title="Colors"
-            description="Foreground and background inputs"
+            title={t("Colors")}
+            description={t("Foreground and background inputs")}
             action={
               <Button
                 variant="outline"
@@ -125,7 +126,7 @@ export default function ColorContrastPage() {
                 onClick={swapColors}
                 className="gap-2"
               >
-                <RefreshCcw className="h-4 w-4" /> Swap
+                <RefreshCcw className="h-4 w-4" /> {t("Swap")}
               </Button>
             }
           />
@@ -134,26 +135,26 @@ export default function ColorContrastPage() {
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
               <ColorInput
                 id="foreground"
-                label="Foreground"
+                label={t("Foreground")}
                 value={normalizedFg}
                 onChange={(value) => setForeground(normalizeHex(value))}
               />
 
               <ColorInput
                 id="background"
-                label="Background"
+                label={t("Background")}
                 value={normalizedBg}
                 onChange={(value) => setBackground(normalizeHex(value))}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="sample">Sample text</Label>
+              <Label htmlFor="sample">{t("Sample text")}</Label>
               <Input
                 id="sample"
                 value={sampleText}
                 onChange={(e) => setSampleText(e.target.value)}
-                placeholder="Accessible contrast preview text"
+                placeholder={t("Accessible contrast preview text")}
               />
             </div>
           </div>
@@ -161,8 +162,8 @@ export default function ColorContrastPage() {
 
         <Card className="space-y-4 p-6">
           <CardHeader
-            title="Results"
-            description="WCAG pass/fail for normal and large text"
+            title={t("Results")}
+            description={t("WCAG pass/fail for normal and large text")}
             action={
               contrast.ratio !== null ? (
                 <Badge className="font-semibold text-base">
@@ -177,15 +178,15 @@ export default function ColorContrastPage() {
             style={{ backgroundColor: normalizedBg, color: normalizedFg }}
           >
             <div className="space-y-3 p-6">
-              <p className="font-semibold text-lg">{sampleText || 'Sample'}</p>
-              <p className="text-sm opacity-80">Normal text preview</p>
-              <p className="font-semibold text-xl">Large text preview</p>
+              <p className="font-semibold text-lg">{sampleText || t('Sample')}</p>
+              <p className="text-sm opacity-80">{t("Normal text preview")}</p>
+              <p className="font-semibold text-xl">{t("Large text preview")}</p>
             </div>
           </div>
 
           <div className="grid gap-3 grid-cols-2">
             <StatusSection
-              label="Normal text"
+              label={t("Normal text")}
               badges={[
                 {
                   passed: !!contrast.ratio && contrast.aaNormal,
@@ -198,7 +199,7 @@ export default function ColorContrastPage() {
               ]}
             />
             <StatusSection
-              label="Large text"
+              label={t("Large text")}
               badges={[
                 {
                   passed: !!contrast.ratio && contrast.aaLarge,
@@ -214,7 +215,7 @@ export default function ColorContrastPage() {
 
           {contrast.ratio === null && (
             <p className="text-sm text-muted-foreground">
-              Enter valid HEX colors (e.g., #111827 and #ffffff).
+              {t("Enter valid HEX colors (e.g., #111827 and #ffffff).")}
             </p>
           )}
         </Card>

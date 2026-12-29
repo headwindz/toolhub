@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from "@/components/tool-layout";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -10,6 +11,7 @@ import { KnowledgeSection } from "@/components/knowledge-section";
 import guide from "./knowledge.md";
 
 export default function WordCountPage() {
+  const { t, zh } = useLanguage()
   const [text, setText] = useState("");
 
   const stats = useMemo(() => {
@@ -71,11 +73,11 @@ export default function WordCountPage() {
         <div className="space-y-4 p-6">
           <div>
             <Label htmlFor="text-input" className="font-semibold mb-2 block">
-              Enter Your Text
+              {t("Enter Your Text")}
             </Label>
             <Textarea
               id="text-input"
-              placeholder="Start typing or paste your text here..."
+              placeholder={t("Start typing or paste your text here...")}
               value={text}
               onChange={(e) => setText(e.target.value)}
               className="text-sm min-h-[300px] resize-y"
@@ -86,28 +88,28 @@ export default function WordCountPage() {
 
       <Card className="border-2 overflow-hidden">
         <div className="p-6">
-          <h3 className="font-semibold mb-4 text-lg">Statistics</h3>
+          <h3 className="font-semibold mb-4 text-lg">{t("Statistics")}</h3>
           <div className="gap-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            <StatCard label="Words" value={stats.words} />
-            <StatCard label="Characters" value={stats.characters} />
+            <StatCard label={t("Words")} value={stats.words} />
+            <StatCard label={t("Characters")} value={stats.characters} />
             <StatCard
-              label="Characters (no spaces)"
+              label={t("Characters (no spaces)")}
               value={stats.charactersNoSpaces}
             />
-            <StatCard label="Sentences" value={stats.sentences} />
-            <StatCard label="Paragraphs" value={stats.paragraphs} />
-            <StatCard label="Lines" value={stats.lines} />
+            <StatCard label={t("Sentences")} value={stats.sentences} />
+            <StatCard label={t("Paragraphs")} value={stats.paragraphs} />
+            <StatCard label={t("Lines")} value={stats.lines} />
             <StatCard
-              label="Avg. Word Length"
+              label={t("Avg. Word Length")}
               value={`${stats.avgWordLength} chars`}
             />
             <StatCard
-              label="Reading Time"
-              value={`${stats.readingTimeMinutes} min`}
+              label={t("Reading Time")}
+              value={`${stats.readingTimeMinutes} ${zh ? "分钟" : "min"}`}
             />
             <StatCard
-              label="Speaking Time"
-              value={`${stats.speakingTimeMinutes} min`}
+              label={t("Speaking Time")}
+              value={`${stats.speakingTimeMinutes} ${zh ? "分钟" : "min"}`}
             />
           </div>
         </div>

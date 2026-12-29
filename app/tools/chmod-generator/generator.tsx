@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { CopyButton } from '@/components/copy-button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -26,6 +27,7 @@ export function Generator({
   setOctalPermission,
   setSymbolicPermission,
 }: GeneratorProps) {
+  const { t } = useLanguage()
   const [octalInput, setOctalInput] = useState('')
   const [symbolicInput, setSymbolicInput] = useState('')
   const [isOctalFocused, setIsOctalFocused] = useState(false)
@@ -65,15 +67,15 @@ export function Generator({
       <div className="space-y-4">
         <div className="flex items-center gap-2">
           <Terminal className="h-5 w-5 text-green-600" />
-          <h3 className="text-lg font-semibold">Generated chmod Command</h3>
+          <h3 className="text-lg font-semibold">{t("Generated chmod Command")}</h3>
         </div>
 
         <div className="space-y-4">
           <div>
-            <Label htmlFor="filename">File/Directory name (optional)</Label>
+            <Label htmlFor="filename">{t("File/Directory name (optional)")}</Label>
             <Input
               id="filename"
-              placeholder="e.g., script.sh or /path/to/file"
+              placeholder={t("e.g., script.sh or /path/to/file")}
               value={customCommand}
               onChange={(e) => setCustomCommand(e.target.value)}
               className="mt-1"
@@ -94,7 +96,7 @@ export function Generator({
                   htmlFor="octal-input"
                   className="text-sm font-medium text-blue-900"
                 >
-                  Octal Notation
+                  {t("Octal Notation")}
                 </Label>
                 <Input
                   id="octal-input"
@@ -107,7 +109,7 @@ export function Generator({
                   maxLength={3}
                 />
                 <div className="text-xs text-blue-600">
-                  Enter 3 digits (0-7)
+                  {t("Enter 3 digits (0-7)")}
                 </div>
               </div>
               <div className="p-3 bg-green-50 rounded-lg border space-y-2">
@@ -115,7 +117,7 @@ export function Generator({
                   htmlFor="symbolic-input"
                   className="text-sm font-medium text-green-900"
                 >
-                  Symbolic Notation
+                  {t("Symbolic Notation")}
                 </Label>
                 <Input
                   id="symbolic-input"
@@ -123,22 +125,22 @@ export function Generator({
                   onChange={(e) => handleSymbolicChange(e.target.value)}
                   onFocus={() => setIsSymbolicFocused(true)}
                   onBlur={() => setIsSymbolicFocused(false)}
-                  placeholder="e.g., rwxr-xr-x"
+                  placeholder={t("e.g., rwxr-xr-x")}
                   className="text-xl font-mono text-green-700 bg-white border-green-200"
                   maxLength={9}
                 />
                 <div className="text-xs text-green-600">
-                  Enter 9 chars (r/w/x or -)
+                  {t("Enter 9 chars (r/w/x or -)")}
                 </div>
               </div>
             </div>
 
             <div className="p-3 bg-yellow-50 rounded-lg border">
               <div className="text-sm font-medium text-yellow-900">
-                Permission Description
+                {t("Permission Description")}
               </div>
               <div className="text-yellow-700">
-                {getPermissionDescription()}
+                {t(getPermissionDescription())}
               </div>
             </div>
           </div>
