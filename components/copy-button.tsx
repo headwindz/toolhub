@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Button } from '@/components/ui/button'
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
@@ -19,6 +20,7 @@ export function CopyButton({
   showText = false,
   disabled = false,
 }: CopyButtonProps) {
+  const { t } = useLanguage()
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
@@ -38,12 +40,12 @@ export function CopyButton({
       {copied ? (
         <>
           <Check className="h-4 w-4" />
-          {showText && 'Copied!'}
+          {showText && t("Copied!")}
         </>
       ) : (
         <>
           <Copy className="h-4 w-4" />
-          {showText && 'Copy'}
+          {showText && t("Copy")}
         </>
       )}
     </Button>

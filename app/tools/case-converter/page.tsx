@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { useMemo, useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { ToolLayout } from '@/components/tool-layout'
@@ -61,6 +62,7 @@ const buildCases = (words: string[]): CaseStyle[] => {
 }
 
 export default function CaseConverterPage() {
+  const { t } = useLanguage()
   const [text, setText] = useState('background color primary button')
 
   const words = useMemo(() => splitWords(text), [text])
@@ -82,18 +84,17 @@ export default function CaseConverterPage() {
       <Card className="space-y-4 p-6">
         <div className="space-y-2">
           <Label htmlFor="case-input" className="font-semibold">
-            Input text
+            {t("Input text")}
           </Label>
           <Textarea
             id="case-input"
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder="Enter any variable, sentence, or slug"
+            placeholder={t("Enter any variable, sentence, or slug")}
             className="font-mono text-sm min-h-[120px]"
           />
           <p className="text-sm text-muted-foreground">
-            We normalize spaces, dashes, underscores, and camelCase before
-            converting.
+            {t("We normalize spaces, dashes, underscores, and camelCase before converting.")}
           </p>
         </div>
 
@@ -115,9 +116,9 @@ export default function CaseConverterPage() {
       <Card className="space-y-4 p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-semibold text-lg">Converted cases</h2>
+            <h2 className="font-semibold text-lg">{t("Converted cases")}</h2>
             <p className="text-muted-foreground text-sm">
-              Copy any style or grab them all at once.
+              {t("Copy any style or grab them all at once.")}
             </p>
           </div>
           <CopyButton text={combined} disabled={cases.length === 0} />
@@ -125,7 +126,7 @@ export default function CaseConverterPage() {
 
         {cases.length === 0 ? (
           <p className="text-muted-foreground text-sm">
-            Enter text to see conversions.
+            {t("Enter text to see conversions.")}
           </p>
         ) : (
           <div className="grid gap-3">

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { CopyButton } from '@/components/copy-button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -20,6 +21,7 @@ export function UrlParserGenerator({
   urlParts,
   updateUrlPart,
 }: UrlParserGeneratorProps) {
+  const { t } = useLanguage()
   const [isValidUrl, setIsValidUrl] = useState(true)
 
   const handleUrlChange = (value: string) => {
@@ -36,7 +38,7 @@ export function UrlParserGenerator({
     <Card className="p-6 space-y-2">
       <div className="flex items-center gap-2">
         <Globe className="h-5 w-5 text-blue-600" />
-        <h3 className="text-lg font-semibold">URL Parser & Builder</h3>
+        <h3 className="text-lg font-semibold">{t("URL Parser & Builder")}</h3>
       </div>
 
       {/* URL Input */}
@@ -53,7 +55,7 @@ export function UrlParserGenerator({
           <CopyButton text={url} />
         </div>
         {!isValidUrl && (
-          <p className="text-sm text-red-600">Please enter a valid URL</p>
+          <p className="text-sm text-red-600">{t("Please enter a valid URL")}</p>
         )}
       </div>
 

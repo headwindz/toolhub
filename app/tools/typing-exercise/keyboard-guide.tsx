@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Card } from '@/components/ui/card'
 
 type FingerType =
@@ -104,6 +105,7 @@ interface KeyboardGuideProps {
 }
 
 export function KeyboardGuide({ currentKey }: KeyboardGuideProps) {
+  const { t } = useLanguage()
   const getCurrentKeyFinger = (): FingerType | null => {
     if (!currentKey) return null
     const upperKey = currentKey.toUpperCase()
@@ -127,10 +129,10 @@ export function KeyboardGuide({ currentKey }: KeyboardGuideProps) {
     <Card className="border-2 p-6">
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-lg">Keyboard Guide</h3>
+          <h3 className="font-semibold text-lg">{t("Keyboard Guide")}</h3>
           {currentFinger && (
             <div className="text-sm">
-              <span className="text-muted-foreground">Use: </span>
+              <span className="text-muted-foreground">{t("Use:")} </span>
               <span className="font-semibold">
                 {FINGER_LABELS[currentFinger]}
               </span>
@@ -230,7 +232,7 @@ export function KeyboardGuide({ currentKey }: KeyboardGuideProps) {
                 currentKey === ' ' ? 'ring-2 ring-primary scale-105' : ''
               }`}
             >
-              SPACE (Thumbs)
+              {t("SPACE (Thumbs)")}
             </div>
           </div>
         </div>
@@ -240,24 +242,23 @@ export function KeyboardGuide({ currentKey }: KeyboardGuideProps) {
           <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             <div className="flex items-center gap-2">
               <div className="h-4 w-4 rounded border bg-pink-500/20 border-pink-500/50" />
-              <span className="text-muted-foreground">Pinky</span>
+              <span className="text-muted-foreground">{t("Pinky")}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-4 w-4 rounded border bg-blue-500/20 border-blue-500/50" />
-              <span className="text-muted-foreground">Ring</span>
+              <span className="text-muted-foreground">{t("Ring")}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-4 w-4 rounded border bg-green-500/20 border-green-500/50" />
-              <span className="text-muted-foreground">Middle</span>
+              <span className="text-muted-foreground">{t("Middle")}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-4 w-4 rounded border bg-yellow-500/20 border-yellow-500/50" />
-              <span className="text-muted-foreground">Index</span>
+              <span className="text-muted-foreground">{t("Index")}</span>
             </div>
           </div>
           <div className="mt-2 text-xs text-muted-foreground">
-            Keys with ring outline are the home row position (ASDF JKL;). F and
-            J have bumps for finger positioning.
+            {t("Keys with ring outline are the home row position (ASDF JKL;). F and J have bumps for finger positioning.")}
           </div>
         </div>
       </div>

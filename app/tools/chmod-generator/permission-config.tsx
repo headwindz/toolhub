@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -43,9 +44,11 @@ export function PermissionConfig({
   updatePermission,
   setCommonPermission,
 }: PermissionProps) {
+  const { t } = useLanguage()
   const renderRole = (role: Role) => (
     <div key={role} className="space-y-3 p-4 bg-muted/50 rounded-lg">
       <h4 className="font-medium capitalize flex items-center gap-2">
+        {t(role)}
         {role === Role.Owner && <Eye className="h-4 w-4" />}
         {role === Role.Group && <Shield className="h-4 w-4" />}
         {role === Role.Others && <Terminal className="h-4 w-4" />}
@@ -53,14 +56,14 @@ export function PermissionConfig({
 
       <div className="space-y-2">
         {PERMISSIONS.map((permission) => (
-          <div key={permission} className="flex items-center space-x-2">
+          <div key={t(permission)} className="flex items-center space-x-2">
             <Checkbox
-              id={`${role}-${permission}`}
+              id={`${role}-${t(permission)}`}
               checked={permissions[role][permission]}
               onCheckedChange={() => updatePermission(role, permission)}
             />
-            <Label htmlFor={`${role}-${permission}`} className="capitalize">
-              {permission}
+            <Label htmlFor={`${role}-${t(permission)}`} className="capitalize">
+              {t(permission)}
             </Label>
             <Badge variant="outline" className="ml-auto">
               {permission === 'read' ? 'r' : permission === 'write' ? 'w' : 'x'}
@@ -77,7 +80,7 @@ export function PermissionConfig({
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <Shield className="h-5 w-5 text-blue-600" />
-            <h3 className="text-lg font-semibold">File Permissions</h3>
+            <h3 className="text-lg font-semibold">{t("File Permissions")}</h3>
           </div>
 
           {/* Permission Grid */}
@@ -88,7 +91,7 @@ export function PermissionConfig({
 
         {/* Common Permissions */}
         <div className="space-y-3">
-          <h4 className="font-medium">Common Permission Presets</h4>
+          <h4 className="font-medium">{t("Common Permission Presets")}</h4>
           <div className="flex flex-wrap gap-2">
             {[
               { octal: '755', desc: 'Executable (755)' },
@@ -103,7 +106,7 @@ export function PermissionConfig({
                 size="sm"
                 onClick={() => setCommonPermission(preset.octal)}
               >
-                {preset.desc}
+                {t(preset.desc)}
               </Button>
             ))}
           </div>

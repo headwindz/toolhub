@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { useState, useMemo } from 'react'
 import { ToolLayout } from '@/components/tool-layout'
 import { Card } from '@/components/ui/card'
@@ -13,6 +14,7 @@ import { GlobalPatternFlags } from './global-pattern-flags'
 import { Match, IMatch } from './match'
 
 export default function RegexpTester() {
+  const { t } = useLanguage()
   const [pattern, setPattern] = useState(
     '\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b'
   )
@@ -140,7 +142,7 @@ info@website.net`)
         <div className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="regex-pattern" className="font-semibold">
-              Regular Expression Pattern
+              {t("Regular Expression Pattern")}
             </Label>
             <div className="flex gap-2">
               <span className="text-muted-foreground text-2xl">/</span>
@@ -148,7 +150,7 @@ info@website.net`)
                 id="regex-pattern"
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value)}
-                placeholder="Enter regex pattern"
+                placeholder={t("Enter regex pattern")}
                 className="font-mono flex-1"
               />
               <span className="text-muted-foreground text-2xl">/</span>
@@ -156,7 +158,7 @@ info@website.net`)
             {regexResult.valid ? (
               <div className="flex text-sm text-green-600 gap-2 items-center dark:text-green-400">
                 <CheckCircle2 className="h-4 w-4" />
-                Valid regex: {regexResult.regex}
+                {t("Valid regex:")} {regexResult.regex}
               </div>
             ) : (
               <div className="flex text-sm text-red-600 gap-2 items-center dark:text-red-400">
@@ -173,13 +175,13 @@ info@website.net`)
       <Card className="space-y-4 p-6">
         <div className="space-y-2">
           <Label htmlFor="test-string" className="font-semibold">
-            Test String
+            {t("Test String")}
           </Label>
           <Textarea
             id="test-string"
             value={testString}
             onChange={(e) => setTestString(e.target.value)}
-            placeholder="Enter text to test against the regex"
+            placeholder={t("Enter text to test against the regex")}
             className="font-mono text-sm min-h-[150px]"
           />
         </div>
@@ -188,7 +190,7 @@ info@website.net`)
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label className="font-semibold">
-                Highlighted Matches ({regexResult.matches.length})
+                {t("Highlighted Matches (")}{regexResult.matches.length})
               </Label>
             </div>
             <div className="border rounded-lg font-mono bg-muted/30 text-sm min-h-[150px] p-4 whitespace-pre-wrap break-all">
@@ -216,10 +218,10 @@ info@website.net`)
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-semibold text-lg">
-                Match Details ({regexResult.matches.length})
+                {t("Match Details (")}{regexResult.matches.length})
               </h2>
               <p className="text-muted-foreground text-sm">
-                Detailed information about each match
+                {t("Detailed information about each match")}
               </p>
             </div>
           </div>

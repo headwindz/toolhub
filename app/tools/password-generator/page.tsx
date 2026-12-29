@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { CopyButton } from '@/components/copy-button'
 import { ToolLayout } from '@/components/tool-layout'
 import { Badge } from '@/components/ui/badge'
@@ -15,6 +16,7 @@ import { KnowledgeSection } from '@/components/knowledge-section'
 import guide from './knowledge.md'
 
 export default function PasswordGeneratorPage() {
+  const { t } = useLanguage()
   const [password, setPassword] = useState('')
   const [length, setLength] = useState([16])
   const [options, setOptions] = useState({
@@ -72,9 +74,9 @@ export default function PasswordGeneratorPage() {
         <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-semibold text-xl">Your Generated Password</h2>
+              <h2 className="font-semibold text-xl">{t("Your Generated Password")}</h2>
               <p className="text-sm text-muted-foreground">
-                Copy and use securely
+                {t("Copy and use securely")}
               </p>
             </div>
             {password && (
@@ -95,7 +97,7 @@ export default function PasswordGeneratorPage() {
                   <Input
                     value={password}
                     readOnly
-                    placeholder="Click generate to create password"
+                    placeholder={t("Click generate to create password")}
                     className="font-mono border-2 h-10 shadow-inner text-lg pr-4 transition-colors focus:border-primary"
                   />
                   {password && (
@@ -115,7 +117,7 @@ export default function PasswordGeneratorPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <Label className="font-semibold text-base">
-                      Password Length
+                      {t("Password Length")}
                     </Label>
                     <Badge variant="secondary" className="text-base">
                       {length[0]}
@@ -130,14 +132,14 @@ export default function PasswordGeneratorPage() {
                     className="py-2"
                   />
                   <div className="flex text-xs text-muted-foreground justify-between">
-                    <span>8 (Minimum)</span>
-                    <span>64 (Maximum)</span>
+                    <span>{t("8 (Minimum)")}</span>
+                    <span>{t("64 (Maximum)")}</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <Label className="font-semibold text-base">
-                    Character Types
+                    {t("Character Types")}
                   </Label>
                   <div className="space-y-3">
                     <div className="bg-background border rounded-lg flex space-x-3 p-3 transition-colors items-center hover:bg-accent">
@@ -155,7 +157,7 @@ export default function PasswordGeneratorPage() {
                         htmlFor="uppercase"
                         className="cursor-pointer font-normal flex-1"
                       >
-                        Uppercase Letters
+                        {t("Uppercase Letters")}
                       </Label>
                       <Badge variant="outline" className="font-mono">
                         A-Z
@@ -177,7 +179,7 @@ export default function PasswordGeneratorPage() {
                         htmlFor="lowercase"
                         className="cursor-pointer font-normal flex-1"
                       >
-                        Lowercase Letters
+                        {t("Lowercase Letters")}
                       </Label>
                       <Badge variant="outline" className="font-mono">
                         a-z
@@ -199,7 +201,7 @@ export default function PasswordGeneratorPage() {
                         htmlFor="numbers"
                         className="cursor-pointer font-normal flex-1"
                       >
-                        Numbers
+                        {t("Numbers")}
                       </Label>
                       <Badge variant="outline" className="font-mono">
                         0-9
@@ -221,7 +223,7 @@ export default function PasswordGeneratorPage() {
                         htmlFor="symbols"
                         className="cursor-pointer font-normal flex-1"
                       >
-                        Special Symbols
+                        {t("Special Symbols")}
                       </Label>
                       <Badge variant="outline" className="font-mono">
                         !@#$
@@ -238,7 +240,7 @@ export default function PasswordGeneratorPage() {
               size="lg"
             >
               <Zap className="h-5 mr-2 w-5" />
-              Generate Secure Password
+              {t("Generate Secure Password")}
             </Button>
           </div>
         </div>

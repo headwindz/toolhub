@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import {
   generateQuestions,
   getOperandLabel,
@@ -19,6 +20,7 @@ import { KnowledgeSection } from "@/components/knowledge-section";
 import guide from "./knowledge.md";
 
 export default function MathQuizPage() {
+  const { t } = useLanguage()
   const [operationType, setOperationType] = useState<OperationType>("addition");
   const [questions, setQuestions] = useState<MathQuestion[]>([]);
   const [hasGenerated, setHasGenerated] = useState(false);
@@ -116,7 +118,7 @@ export default function MathQuizPage() {
       <Card className="p-6 gap-3">
         <div>
           <Label htmlFor="num-questions" className="font-semibold mb-2 block">
-            Number of Questions (1-50)
+            {t("Number of Questions (1-50)")}
           </Label>
           <Input
             id="num-questions"
@@ -143,24 +145,24 @@ export default function MathQuizPage() {
 
         <div>
           <Label htmlFor="operation" className="font-semibold mb-3 block">
-            Select Operation
+            {t("Select Operation")}
           </Label>
           <Select
             id="operation"
             value={operationType}
             onChange={(e) => setOperationType(e.target.value as OperationType)}
           >
-            <option value="addition">Addition</option>
-            <option value="subtraction">Subtraction</option>
-            <option value="multiplication">Multiplication</option>
-            <option value="division">Division</option>
+            <option value="addition">{t("Addition")}</option>
+            <option value="subtraction">{t("Subtraction")}</option>
+            <option value="multiplication">{t("Multiplication")}</option>
+            <option value="division">{t("Division")}</option>
           </Select>
         </div>
 
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2">
           <div>
             <Label htmlFor="first-operand" className="mb-2 block">
-              {getOperandLabel(operationType, true)} (1-5)
+              {t(getOperandLabel(operationType, true))} (1-5)
             </Label>
             <Input
               id="first-operand"
@@ -184,7 +186,7 @@ export default function MathQuizPage() {
           </div>
           <div>
             <Label htmlFor="second-operand" className="mb-2 block">
-              {getOperandLabel(operationType, false)} (1-5)
+              {t(getOperandLabel(operationType, false))} (1-5)
             </Label>
             <Input
               id="second-operand"
@@ -213,7 +215,7 @@ export default function MathQuizPage() {
           onClick={generateQuiz}
           className="font-semibold h-11 text-base w-full"
         >
-          Generate Quiz
+          {t("Generate Quiz")}
         </Button>
       </Card>
 
@@ -222,7 +224,7 @@ export default function MathQuizPage() {
           <div className="flex gap-3 justify-end">
             <Button onClick={handlePrint} variant="outline" className="gap-2">
               <Printer className="h-4 w-4" />
-              Print Quiz
+              {t("Print Quiz")}
             </Button>
           </div>
 

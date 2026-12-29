@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -13,6 +14,7 @@ import { KnowledgeSection } from '@/components/knowledge-section'
 import guide from './knowledge.md'
 
 export default function QRGeneratorPage() {
+  const { t } = useLanguage()
   const [text, setText] = useState('')
   const [debouncedText, setDebouncedText] = useState('')
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -80,22 +82,22 @@ export default function QRGeneratorPage() {
     >
       <Card className="border-2 shadow-xl overflow-hidden">
         <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 px-6 py-3">
-          <h2 className="font-semibold text-xl">Create Your QR Code</h2>
+          <h2 className="font-semibold text-xl">{t("Create Your QR Code")}</h2>
           <p className="text-sm text-muted-foreground">
-            Enter text or URL to generate
+            {t("Enter text or URL to generate")}
           </p>
         </div>
 
         <div className="space-y-6 px-6 pb-6">
           <div className="space-y-2">
             <Label htmlFor="qr-input" className="font-semibold text-base">
-              Text or URL
+              {t("Text or URL")}
             </Label>
             <Input
               id="qr-input"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="https://example.com or any text..."
+              placeholder={t("https://example.com or any text...")}
               className="border-2 shadow-inner text-base transition-colors focus:border-primary"
             />
           </div>
@@ -120,7 +122,7 @@ export default function QRGeneratorPage() {
                     onClick={handleDownload}
                   >
                     <Download className="h-5 mr-2 w-5" />
-                    Download High Quality
+                    {t("Download High Quality")}
                   </Button>
                 </div>
               </div>

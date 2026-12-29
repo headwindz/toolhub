@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -14,6 +15,7 @@ import guide from './knowledge.md'
 import { CopyButton } from '@/components/copy-button'
 
 export default function QRParserPage() {
+  const { t } = useLanguage()
   const [parsedText, setParsedText] = useState('')
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
   const [parseError, setParseError] = useState('')
@@ -142,9 +144,9 @@ export default function QRParserPage() {
     >
       <Card className="border-2 shadow-xl overflow-hidden">
         <div className="bg-gradient-to-r to-transparent from-purple-500/10 via-purple-500/5 px-6 py-3">
-          <h2 className="font-semibold text-xl">Upload or paste QR code</h2>
+          <h2 className="font-semibold text-xl">{t("Upload or paste QR code")}</h2>
           <p className="text-sm text-muted-foreground">
-            Extract text, URLs, or any data from your QR code
+            {t("Extract text, URLs, or any data from your QR code")}
           </p>
         </div>
 
@@ -164,16 +166,16 @@ export default function QRParserPage() {
             <Card className="bg-gradient-to-br from-muted/50 to-muted/30 border-2 shadow-inner overflow-hidden">
               <div className="p-6 space-y-4">
                 <div className="flex justify-between items-center">
-                  <h3 className="font-semibold text-lg">Scanned image</h3>
+                  <h3 className="font-semibold text-lg">{t("Scanned image")}</h3>
                   <Button variant="outline" size="sm" onClick={clearAll}>
-                    Clear
+                    {t("Clear")}
                   </Button>
                 </div>
 
                 <div className="flex justify-center bg-white rounded-lg p-4 border-2">
                   <img
                     src={uploadedImage}
-                    alt="Uploaded QR Code"
+                    alt={t("Uploaded QR Code")}
                     className="max-w-full max-h-64 object-contain"
                   />
                 </div>
@@ -182,7 +184,7 @@ export default function QRParserPage() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <Label className="font-semibold text-base">
-                        Extracted content
+                        {t("Extracted content")}
                       </Label>
                       <CopyButton text={parsedText} />
                     </div>
@@ -200,7 +202,7 @@ export default function QRParserPage() {
                           rel="noopener noreferrer"
                         >
                           <ExternalLink className="h-5 mr-2 w-5" />
-                          Open link in new tab
+                          {t("Open link in new tab")}
                         </a>
                       </Button>
                     )}
@@ -210,7 +212,7 @@ export default function QRParserPage() {
                 {parseError && (
                   <Card className="bg-destructive/10 border-destructive/20 border-2 p-4">
                     <p className="text-sm text-destructive font-medium">
-                      {parseError}
+                      {t(parseError)}
                     </p>
                   </Card>
                 )}

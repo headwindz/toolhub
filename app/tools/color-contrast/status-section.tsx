@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { Badge } from '@/components/ui/badge'
 
 interface StatusSectionProps {
@@ -6,6 +7,7 @@ interface StatusSectionProps {
 }
 
 export function StatusSection({ label, badges }: StatusSectionProps) {
+  const { t } = useLanguage()
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">{label}</p>
@@ -16,7 +18,7 @@ export function StatusSection({ label, badges }: StatusSectionProps) {
             variant={badge.passed ? 'default' : 'secondary'}
             className={badge.passed ? 'bg-green-500 text-white' : ''}
           >
-            {badge.passed ? 'Pass' : 'Fail'} {badge.label}
+            {t(badge.passed ? 'Pass' : 'Fail')} {badge.label}
           </Badge>
         ))}
       </div>

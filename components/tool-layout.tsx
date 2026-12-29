@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/language";
 import { Badge } from "@/components/ui/badge";
 import type { LucideIcon } from "lucide-react";
 
@@ -18,6 +21,7 @@ export function ToolLayout({
   badges = [],
   children,
 }: ToolLayoutProps) {
+  const { t } = useLanguage();
   return (
     <div className={compact ? "space-y-4" : "mx-auto max-w-[1440px] space-y-6"}>
       <div className="flex items-start justify-between">
@@ -27,15 +31,15 @@ export function ToolLayout({
           </div>
           <div>
             <div className="flex gap-2 items-center">
-              <h1 className={`font-bold tracking-tight ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>{title}</h1>
+              <h1 className={`font-bold tracking-tight ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>{t(title)}</h1>
             </div>
-            <p className={`text-sm text-muted-foreground ${compact ? "" : "mt-1"}`}>{description}</p>
+            <p className={`text-sm text-muted-foreground ${compact ? "" : "mt-1"}`}>{t(description)}</p>
             {badges.length > 0 && (
               <div className="hidden lg:flex mt-1.5 flex-wrap gap-2">
                 {badges.map((badge, index) => (
                   <Badge key={index} variant="outline" className="font-normal">
                     {badge.icon && <badge.icon className="h-3 mr-1 w-3" />}
-                    {badge.label}
+                    {t(badge.label)}
                   </Badge>
                 ))}
               </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { CopyButton } from '@/components/copy-button'
 import { Card } from '@/components/ui/card'
@@ -12,6 +13,7 @@ import guide from './knowledge.md'
 import { Button } from '@/components/ui/button'
 
 export default function HashGeneratorPage() {
+  const { t } = useLanguage()
   const [input, setInput] = useState('')
 
   const generateHash = async (
@@ -68,8 +70,8 @@ export default function HashGeneratorPage() {
     if (!hashes.some((h) => h.value)) {
       return (
         <div className="text-sm text-muted-foreground">
-          Enter text and select
-          <span className="font-medium"> Generate hashes</span>.
+          {t("Enter text and select")}
+          <span className="font-medium"> {t("Generate hashes")}</span>.
         </div>
       )
     }
@@ -104,11 +106,11 @@ export default function HashGeneratorPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-4 sm:p-6">
           <Label htmlFor="input" className="block">
-            Enter text
+            {t("Enter text")}
           </Label>
           <Textarea
             id="input"
-            placeholder="Enter text to generate hash..."
+            placeholder={t("Enter text to generate hash...")}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="font-mono text-sm min-h-[120px]"
@@ -119,13 +121,13 @@ export default function HashGeneratorPage() {
             size="lg"
             disabled={!input}
           >
-            Generate hashes
+            {t("Generate hashes")}
           </Button>
         </Card>
 
         <div className="lg:top-20 lg:sticky">
           <Card className="p-4 sm:p-6">
-            <h2 className="font-semibold">Generated hashes</h2>
+            <h2 className="font-semibold">{t("Generated hashes")}</h2>
             {renderHashes()}
           </Card>
         </div>

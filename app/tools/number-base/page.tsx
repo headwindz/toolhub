@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { CopyButton } from "@/components/copy-button";
 import { ToolLayout } from "@/components/tool-layout";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { KnowledgeSection } from "@/components/knowledge-section";
 import guide from "./knowledge.md";
 
 export default function NumberBaseConverterPage() {
+  const { t } = useLanguage()
   const [decimal, setDecimal] = useState("");
   const [binary, setBinary] = useState("");
   const [octal, setOctal] = useState("");
@@ -144,19 +146,19 @@ export default function NumberBaseConverterPage() {
         <div className="bg-gradient-to-r to-transparent from-primary/10 via-primary/5 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-semibold text-xl">Base Converter</h2>
+              <h2 className="font-semibold text-xl">{t("Base Converter")}</h2>
               <p className="text-sm text-muted-foreground">
-                Enter a value in any base to convert
+                {t("Enter a value in any base to convert")}
               </p>
             </div>
             <div className="flex gap-2">
               <Button onClick={loadExample} variant="outline" size="sm">
                 <Sparkles className="h-4 mr-2 w-4" />
-                Example
+                {t("Example")}
               </Button>
               <Button onClick={clear} variant="outline" size="sm">
                 <RefreshCw className="h-4 mr-2 w-4" />
-                Clear
+                {t("Clear")}
               </Button>
             </div>
           </div>
@@ -165,7 +167,7 @@ export default function NumberBaseConverterPage() {
         <div className="p-6 pt-4">
           {error && (
             <div className="border rounded-lg bg-destructive/10 border-destructive/50 mb-4 p-3">
-              <p className="font-medium text-sm text-destructive">{error}</p>
+              <p className="font-medium text-sm text-destructive">{t(error)}</p>
             </div>
           )}
 
@@ -174,20 +176,20 @@ export default function NumberBaseConverterPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="decimal" className="text-base font-semibold">
-                  Decimal (Base 10)
+                  {t("Decimal (Base 10)")}
                 </Label>
                 {decimal && <CopyButton text={decimal} />}
               </div>
               <Input
                 id="decimal"
                 type="text"
-                placeholder="Enter decimal number"
+                placeholder={t("Enter decimal number")}
                 value={decimal}
                 onChange={(e) => convertFromDecimal(e.target.value)}
                 className="font-mono text-base h-12"
               />
               <p className="text-xs text-muted-foreground">
-                Standard base-10 number (0-9)
+                {t("Standard base-10 number (0-9)")}
               </p>
             </div>
 
@@ -195,20 +197,20 @@ export default function NumberBaseConverterPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="binary" className="text-base font-semibold">
-                  Binary (Base 2)
+                  {t("Binary (Base 2)")}
                 </Label>
                 {binary && <CopyButton text={binary} />}
               </div>
               <Input
                 id="binary"
                 type="text"
-                placeholder="Enter binary number"
+                placeholder={t("Enter binary number")}
                 value={binary}
                 onChange={(e) => convertFromBinary(e.target.value)}
                 className="font-mono text-base h-12"
               />
               <p className="text-xs text-muted-foreground">
-                Binary digits (0-1)
+                {t("Binary digits (0-1)")}
               </p>
             </div>
 
@@ -216,20 +218,20 @@ export default function NumberBaseConverterPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="octal" className="text-base font-semibold">
-                  Octal (Base 8)
+                  {t("Octal (Base 8)")}
                 </Label>
                 {octal && <CopyButton text={octal} />}
               </div>
               <Input
                 id="octal"
                 type="text"
-                placeholder="Enter octal number"
+                placeholder={t("Enter octal number")}
                 value={octal}
                 onChange={(e) => convertFromOctal(e.target.value)}
                 className="font-mono text-base h-12"
               />
               <p className="text-xs text-muted-foreground">
-                Octal digits (0-7)
+                {t("Octal digits (0-7)")}
               </p>
             </div>
 
@@ -237,21 +239,21 @@ export default function NumberBaseConverterPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="hexadecimal" className="text-base font-semibold">
-                  Hexadecimal (Base 16)
+                  {t("Hexadecimal (Base 16)")}
                 </Label>
                 {hexadecimal && <CopyButton text={hexadecimal} />}
               </div>
               <Input
                 id="hexadecimal"
                 type="text"
-                placeholder="Enter hexadecimal number"
+                placeholder={t("Enter hexadecimal number")}
                 value={hexadecimal}
                 onChange={(e) => convertFromHexadecimal(e.target.value.toUpperCase())}
                 className="font-mono text-base h-12"
                 style={{ textTransform: "uppercase" }}
               />
               <p className="text-xs text-muted-foreground">
-                Hex digits (0-9, A-F)
+                {t("Hex digits (0-9, A-F)")}
               </p>
             </div>
           </div>
@@ -259,26 +261,26 @@ export default function NumberBaseConverterPage() {
           {/* Conversion Info */}
           {decimal && (
             <div className="mt-6 p-4 rounded-lg bg-muted/50 border">
-              <h3 className="font-semibold text-sm mb-2">Conversion Summary</h3>
+              <h3 className="font-semibold text-sm mb-2">{t("Conversion Summary")}</h3>
               <div className="grid gap-2 text-sm font-mono">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Decimal:</span>
+                  <span className="text-muted-foreground">{t("Decimal:")}</span>
                   <span className="font-semibold">{decimal}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Binary:</span>
+                  <span className="text-muted-foreground">{t("Binary:")}</span>
                   <span className="font-semibold text-green-600 dark:text-green-400">
                     0b{binary}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Octal:</span>
+                  <span className="text-muted-foreground">{t("Octal:")}</span>
                   <span className="font-semibold text-blue-600 dark:text-blue-400">
                     0o{octal}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Hexadecimal:</span>
+                  <span className="text-muted-foreground">{t("Hexadecimal:")}</span>
                   <span className="font-semibold text-purple-600 dark:text-purple-400">
                     0x{hexadecimal}
                   </span>

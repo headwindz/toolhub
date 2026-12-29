@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { Card } from '@/components/ui/card'
 import { Coins, Flag, Phone } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -25,6 +26,7 @@ interface CountryCardProps {
 }
 
 export function CountryCard({ country }: CountryCardProps) {
+  const { t } = useLanguage()
   const [isVisible, setIsVisible] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
 
@@ -73,7 +75,7 @@ export function CountryCard({ country }: CountryCardProps) {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <InfoSection
                 icon={Flag}
-                title="ISO Codes"
+                title={t("ISO Codes")}
                 fields={[
                   { label: 'Alpha-2', value: country.alpha2 },
                   { label: 'Alpha-3', value: country.alpha3 },
@@ -82,7 +84,7 @@ export function CountryCard({ country }: CountryCardProps) {
               />
               <InfoSection
                 icon={Coins}
-                title="Currency & Language"
+                title={t("Currency & Language")}
                 fields={[
                   { label: 'Code', value: country.currency },
                   { label: 'Symbol', value: country.currencySymbol },
@@ -91,7 +93,7 @@ export function CountryCard({ country }: CountryCardProps) {
               />
               <InfoSection
                 icon={Phone}
-                title="Contact"
+                title={t("Contact")}
                 fields={[
                   { label: 'Calling Code', value: country.calling },
                   { label: 'Capital', value: country.capital },

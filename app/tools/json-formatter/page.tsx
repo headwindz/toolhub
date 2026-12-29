@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { CopyButton } from '@/components/copy-button'
 import { ToolLayout } from '@/components/tool-layout'
 import { Button } from '@/components/ui/button'
@@ -11,6 +12,7 @@ import { KnowledgeSection } from '@/components/knowledge-section'
 import guide from './knowledge.md'
 
 export default function JSONFormatterPage() {
+  const { t } = useLanguage()
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [error, setError] = useState('')
@@ -47,7 +49,7 @@ export default function JSONFormatterPage() {
     >
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="min-w-0 p-3 sm:p-4">
-          <label className="text-sm font-semibold" htmlFor="json-input">Input JSON</label>
+          <label className="text-sm font-semibold" htmlFor="json-input">{t("Input JSON")}</label>
           <div>
             <Textarea
               id="json-input"
@@ -67,7 +69,7 @@ export default function JSONFormatterPage() {
                 className="flex-1 px-2"
               >
                 <Sparkles className="size-4" />
-                Format
+                {t("Format")}
               </Button>
               <Button
                 onClick={minifyJSON}
@@ -76,12 +78,12 @@ export default function JSONFormatterPage() {
                 className="bg-transparent flex-1 px-2"
               >
                 <Minimize2 className="size-4" />
-                Minify
+                {t("Minify")}
               </Button>
             </div>
             {error && (
               <div className="border rounded-lg bg-destructive/10 border-destructive/50 mt-3 p-3">
-                <p className="font-medium text-sm text-destructive">{error}</p>
+                <p className="font-medium text-sm text-destructive">{t(error)}</p>
               </div>
             )}
           </div>
@@ -89,7 +91,7 @@ export default function JSONFormatterPage() {
 
         <Card className="min-w-0 p-3 sm:p-4">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold" htmlFor="json-output">Formatted output</label>
+            <label className="text-sm font-semibold" htmlFor="json-output">{t("Formatted output")}</label>
             {output && <CopyButton text={output} className="shadow-md" />}
           </div>
           <div>
@@ -97,7 +99,7 @@ export default function JSONFormatterPage() {
               id="json-output"
               value={output}
               readOnly
-              placeholder="Formatted JSON will appear here..."
+              placeholder={t("Formatted JSON will appear here...")}
               className="font-mono bg-muted/30 text-sm tool-editor"
             />
           </div>

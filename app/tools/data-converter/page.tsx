@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from '@/components/tool-layout'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -14,6 +15,7 @@ import { CopyButton } from '@/components/copy-button'
 import { SAMPLE_DATA } from './data-converter'
 
 export default function DataConverterPage() {
+  const { t, zh } = useLanguage()
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [sourceFormat, setSourceFormat] = useState<DataFormat>('json')
@@ -99,7 +101,7 @@ export default function DataConverterPage() {
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <div className="flex-1 w-full">
             <label className="block text-sm font-medium mb-2">
-              Source Format
+              {t("Source Format")}
             </label>
             <Select
               value={sourceFormat}
@@ -128,14 +130,14 @@ export default function DataConverterPage() {
             size="icon"
             onClick={swapFormats}
             className="mt-6 sm:mt-0"
-            title="Swap formats"
+            title={t("Swap formats")}
           >
             <ArrowRightLeft className="h-4 w-4" />
           </Button>
 
           <div className="flex-1 w-full">
             <label className="block text-sm font-medium mb-2">
-              Target Format
+              {t("Target Format")}
             </label>
             <Select
               value={targetFormat}
@@ -161,7 +163,7 @@ export default function DataConverterPage() {
                   <span
                     className={`w-3 h-3 rounded-full ${getFormatInfo(sourceFormat).color}`}
                   />
-                  {getFormatInfo(sourceFormat).name} Input
+                  {getFormatInfo(sourceFormat).name} {t("Input")}
                 </h2>
               </div>
               <Button
@@ -171,7 +173,7 @@ export default function DataConverterPage() {
                 className="text-xs"
               >
                 <Upload className="h-3 w-3 mr-1" />
-                Sample
+                {t("Sample")}
               </Button>
             </div>
           </div>
@@ -195,18 +197,18 @@ export default function DataConverterPage() {
               {isConverting ? (
                 <div className="flex items-center gap-2">
                   <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Converting...
+                  {t("Converting...")}
                 </div>
               ) : (
                 <>
                   <ArrowRightLeft className="h-4 mr-2 w-4" />
-                  Convert to {getFormatInfo(targetFormat).name}
+                  {t("Convert to")} {getFormatInfo(targetFormat).name}
                 </>
               )}
             </Button>
             {error && (
               <div className="border rounded-lg bg-destructive/10 border-destructive/50 mt-3 p-3">
-                <p className="font-medium text-sm text-destructive">{error}</p>
+                <p className="font-medium text-sm text-destructive">{t(error)}</p>
               </div>
             )}
           </div>
@@ -220,7 +222,7 @@ export default function DataConverterPage() {
                 <span
                   className={`w-3 h-3 rounded-full ${getFormatInfo(targetFormat).color}`}
                 />
-                {getFormatInfo(targetFormat).name} Output
+                {getFormatInfo(targetFormat).name} {t("Output")}
               </h2>
             </div>
             <div className="flex gap-2">
@@ -233,7 +235,7 @@ export default function DataConverterPage() {
                     className="text-xs"
                   >
                     <Download className="h-3 w-3 mr-1" />
-                    Download
+                    {t("Download")}
                   </Button>
                   <CopyButton text={output} className="h-8 w-8 p-0" />
                 </>
@@ -242,14 +244,14 @@ export default function DataConverterPage() {
           </div>
           <div className="p-6 pt-4">
             <Textarea
-              placeholder={`Converted ${getFormatInfo(targetFormat).name} will appear here...`}
+              placeholder={zh ? `转换后的 ${getFormatInfo(targetFormat).name} 将显示在这里…` : `Converted ${getFormatInfo(targetFormat).name} will appear here...`}
               value={output}
               readOnly
               className="font-mono border-2 shadow-inner text-sm tool-editor bg-muted/50"
             />
             {output && (
               <div className="mt-4 text-xs text-muted-foreground">
-                ✓ Successfully converted to {getFormatInfo(targetFormat).name}
+                {t("✓ Successfully converted to")} {getFormatInfo(targetFormat).name}
               </div>
             )}
           </div>

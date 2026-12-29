@@ -1,6 +1,7 @@
 'use client'
 
-import { Check, Moon, Palette, Search, Sun } from 'lucide-react'
+import { useLanguage } from '@/components/language'
+import { Check, ChevronDown, Globe, Moon, Palette, Search, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
@@ -17,6 +18,7 @@ const palettes = {
 }
 
 function PalettePicker() {
+  const { t } = useLanguage()
   const [palette, setPalette] = useState('purple')
 
   useEffect(() => {
@@ -36,7 +38,7 @@ function PalettePicker() {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Button variant="ghost" size="icon" className="palette-picker" aria-label="Color theme">
+        <Button variant="ghost" size="icon" className="palette-picker" aria-label={t("Color theme")}>
           <Palette aria-hidden />
         </Button>
       </Menu.Trigger>
@@ -48,7 +50,7 @@ function PalettePicker() {
           className="z-50 w-60 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg"
         >
           <Menu.Label className="px-2.5 py-1.5 text-base font-semibold text-foreground">
-            Color theme
+            {t("Color theme")}
           </Menu.Label>
           <Menu.RadioGroup value={palette} onValueChange={choosePalette}>
             {Object.entries(palettes).map(([id, label]) => (
@@ -58,7 +60,7 @@ function PalettePicker() {
                 className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm outline-none data-[highlighted]:bg-accent data-[state=checked]:font-semibold"
               >
                 <span className="palette-swatch" data-palette={id} aria-hidden />
-                {label}
+                {t(label)}
                 <Menu.ItemIndicator className="ml-auto text-primary">
                   <Check size={16} />
                 </Menu.ItemIndicator>
@@ -76,6 +78,7 @@ type HeaderProps = {
 }
 
 export function Header({ onSearch }: HeaderProps) {
+  const { t } = useLanguage()
   const { resolvedTheme, setTheme } = useTheme()
   function selectTheme(event: React.MouseEvent<HTMLButtonElement>, next: 'light' | 'dark') {
     if (next === resolvedTheme) return
@@ -105,18 +108,18 @@ export function Header({ onSearch }: HeaderProps) {
         href="/"
         className="flex items-center gap-2 text-2xl font-bold tracking-tight"
       >
-        <img src="/icon.svg" width="32" height="32" alt="" />
-        Toolhub
+        <img className="shrink-0" src="/icon.svg" width="32" height="32" alt="" />
+        <span className={onSearch ? "max-[430px]:sr-only" : "max-[375px]:sr-only"}>Toolhub</span>
       </Link>
       {onSearch && (
         <Button
           className="switcher-trigger transition-colors"
           variant="ghost"
           onClick={onSearch}
-          aria-label="Search tools"
+          aria-label={t("Search tools")}
         >
           <Search />
-          <span className="hidden sm:inline">Search tools</span>
+          <span className="hidden sm:inline">{t("Search tools")}</span>
           <kbd className="hidden sm:inline">⌘ K</kbd>
         </Button>
       )}
@@ -126,7 +129,7 @@ export function Header({ onSearch }: HeaderProps) {
             href="https://github.com/headwindz/toolhub"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub repository"
+            aria-label={t("GitHub repository")}
           >
             <svg
               viewBox="0 0 16 16"
@@ -138,12 +141,13 @@ export function Header({ onSearch }: HeaderProps) {
             </svg>
           </a>
         </Button>
+        <LanguageSwitcher />
         <PalettePicker />
-        <div className="theme-toggle" role="group" aria-label="Theme">
+        <div className="theme-toggle" role="group" aria-label={t("Theme")}>
           {(['light', 'dark'] as const).map((mode) => (
             <button
               key={mode}
-              aria-label={mode === 'light' ? 'Light mode' : 'Dark mode'}
+              aria-label={mode === 'light' ? t("Light mode") : t("Dark mode")}
               aria-pressed={resolvedTheme === mode}
               onClick={(event) => selectTheme(event, mode)}
             >
@@ -153,5 +157,54 @@ export function Header({ onSearch }: HeaderProps) {
         </div>
       </div>
     </header>
+  )
+}
+
+const languages = { en: 'English', 'zh-CN': '简体中文' }
+
+function LanguageSwitcher() {
+  const { zh, toggle } = useLanguage()
+  const locale = zh ? 'zh-CN' : 'en'
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger
+        aria-label={zh ? '语言：中文' : 'Language: English'}
+        className="language-switcher inline-flex cursor-pointer items-center gap-1.5 px-3 text-sm font-medium max-[340px]:gap-1 max-[340px]:px-2 max-[340px]:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+      >
+        <Globe size={14} aria-hidden="true" />
+        {locale === 'zh-CN' ? '中文' : languages[locale]}
+        <ChevronDown size={14} aria-hidden="true" />
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content
+          align="end"
+          sideOffset={6}
+          collisionPadding={8}
+          className="z-[51] w-36 rounded-xl border border-border/60 bg-popover p-1 text-sm text-popover-foreground shadow-lg"
+        >
+          <Menu.RadioGroup
+            value={locale}
+            onValueChange={(language) => {
+              if (language !== locale) toggle()
+            }}
+          >
+            {Object.entries(languages).map(([language, name]) => (
+              <Menu.RadioItem
+                key={language}
+                value={language}
+                lang={language}
+                className="flex h-8 cursor-pointer items-center justify-between rounded-lg px-3 outline-none data-[state=checked]:text-primary data-[highlighted]:bg-accent"
+              >
+                {name}
+                <Menu.ItemIndicator>
+                  <Check size={14} aria-hidden="true" />
+                </Menu.ItemIndicator>
+              </Menu.RadioItem>
+            ))}
+          </Menu.RadioGroup>
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu.Root>
   )
 }

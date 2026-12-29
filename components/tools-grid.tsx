@@ -1,5 +1,6 @@
 'use client'
 
+import { useLanguage } from '@/components/language'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { LayoutGrid, Search, X } from 'lucide-react'
@@ -40,6 +41,7 @@ function useShortcut(action: () => void) {
 }
 
 export function ToolSwitcher() {
+  const { t } = useLanguage()
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   function show() {
@@ -52,7 +54,7 @@ export function ToolSwitcher() {
       <Header onSearch={show} />
       <dialog
         ref={dialog}
-        aria-label="Switch tools"
+        aria-label={t("Switch tools")}
         onClose={() => setOpen(false)}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close()
@@ -82,6 +84,7 @@ export function Launcher({
   chooseTool?: (path: string) => void
   close?: () => void
 }) {
+  const { t } = useLanguage()
   const [query, setQuery] = useState('')
   const [dialogCategory, setDialogCategory] = useState(CategoryId.All)
   const category = close ? dialogCategory : activeCategory
@@ -140,17 +143,17 @@ export function Launcher({
   const panel = (
     <div className="launcher">
       <span className="sr-only" id="launcher-instructions">
-        Use the up and down arrows to select a tool. Press Enter to open it.
+        {t("Use the up and down arrows to select a tool. Press Enter to open it.")}
       </span>
       <span className="sr-only" role="status">
-        {visible[selected]?.name}
+        {t(visible[selected]?.name ?? '')}
       </span>
       <div className="finder">
         <Search aria-hidden />
         <Input
           ref={input}
-          aria-label="Search tools"
-          placeholder="Search tools or tasks…"
+          aria-label={t("Search tools")}
+          placeholder={t("Search tools or tasks…")}
           aria-keyshortcuts="Meta+K Control+K"
           aria-describedby="launcher-instructions"
           value={query}
@@ -187,7 +190,7 @@ export function Launcher({
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Clear search"
+            aria-label={t("Clear search")}
             onClick={() => {
               setQuery('')
               input.current?.focus()
@@ -202,20 +205,20 @@ export function Launcher({
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Close launcher"
+            aria-label={t("Close launcher")}
             onClick={close}
           >
             <X />
           </Button>
         )}
       </div>
-      <nav aria-label="Categories">
+      <nav aria-label={t("Categories")}>
         {sections.map(({ id, name, icon }) => {
           const Icon = id === CategoryId.All ? LayoutGrid : icon
           const content = (
             <>
               <Icon aria-hidden />
-              {id === CategoryId.All ? 'All tools' : name}
+              {id === CategoryId.All ? t("All tools") : t(name)}
             </>
           )
           const active = id === category
@@ -246,10 +249,10 @@ export function Launcher({
       <div className="result-heading">
         <h2 aria-live="polite">
           {query.trim()
-            ? 'Search results'
+            ? t("Search results")
             : category === CategoryId.All
-              ? 'All tools'
-              : label}{' '}
+              ? t("All tools")
+              : t(label ?? '')}{' '}
           <span>{visible.length}</span>
         </h2>
       </div>
@@ -282,20 +285,20 @@ export function Launcher({
                 <Icon />
               </span>
               <span>
-                {name}
-                <small>{description}</small>
+                {t(name)}
+                <small>{t(description)}</small>
               </span>
             </Link>
           </article>
         ))}
         {!visible.length && (
           <div className="empty">
-            No matches. Try another search.
+            {t("No matches. Try another search.")}
             <Button
               variant="ghost"
               onClick={() => choose(CategoryId.All)}
             >
-              Show all tools
+              {t("Show all tools")}
             </Button>
           </div>
         )}
@@ -307,7 +310,7 @@ export function Launcher({
     <>
       <Header />
       <div className="library">
-        <h1 className="sr-only">Tool library</h1>
+        <h1 className="sr-only">{t("Tool library")}</h1>
         {panel}
       </div>
     </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from "@/components/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { KnowledgeSection } from "@/components/knowledge-section";
 import guide from "./knowledge.md";
 
 export default function ColorPickerPage() {
+  const { t } = useLanguage()
   const [color, setColor] = useState("#8b5cf6");
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -98,7 +100,7 @@ export default function ColorPickerPage() {
           <div className="space-y-4">
             <div>
               <Label htmlFor="color-picker" className="mb-2 block">
-                Pick a color
+                {t("Pick a color")}
               </Label>
               <Input
                 id="color-picker"
@@ -111,7 +113,7 @@ export default function ColorPickerPage() {
 
             <div>
               <Label htmlFor="color-input" className="mb-2 block">
-                HEX code
+                {t("HEX code")}
               </Label>
               <Input
                 id="color-input"
@@ -125,7 +127,7 @@ export default function ColorPickerPage() {
               />
               {!rgb && (
                 <p className="text-sm mt-2 text-destructive" id="hex-error">
-                  Enter six hex digits, such as #8b5cf6.
+                  {t("Enter six hex digits, such as #8b5cf6.")}
                 </p>
               )}
             </div>
@@ -133,7 +135,7 @@ export default function ColorPickerPage() {
         </Card>
 
         <Card className="p-4 sm:p-6">
-          <h2 className="font-semibold text-lg">Color formats</h2>
+          <h2 className="font-semibold text-lg">{t("Color formats")}</h2>
           <div className="space-y-3">
             {formats.map((format) => (
               <div

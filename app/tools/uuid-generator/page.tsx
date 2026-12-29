@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from '@/components/language'
 import { ToolLayout } from "@/components/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { KnowledgeSection } from "@/components/knowledge-section";
 import guide from "./knowledge.md";
 
 export default function UUIDGeneratorPage() {
+  const { t } = useLanguage()
   const [uuids, setUuids] = useState<string[]>([]);
   const [count, setCount] = useState(2);
   const [copied, setCopied] = useState<number | null>(null);
@@ -45,7 +47,7 @@ export default function UUIDGeneratorPage() {
       <Card className="p-6">
         <div className="space-y-4">
           <div>
-            <Label htmlFor="count">Number of UUIDs</Label>
+            <Label htmlFor="count">{t("Number of UUIDs")}</Label>
             <Input
               id="count"
               type="number"
@@ -59,7 +61,7 @@ export default function UUIDGeneratorPage() {
 
           <Button onClick={generateUUIDs} className="w-full" size="lg">
             <RefreshCw className="h-4 mr-2 w-4" />
-            Generate UUIDs
+            {t("Generate UUIDs")}
           </Button>
         </div>
       </Card>
@@ -67,17 +69,17 @@ export default function UUIDGeneratorPage() {
       {uuids.length > 0 && (
         <Card className="p-6">
           <div className="flex mb-4 items-center justify-between">
-            <Label className="font-semibold text-base">Generated UUIDs</Label>
+            <Label className="font-semibold text-base">{t("Generated UUIDs")}</Label>
             <Button variant="outline" size="sm" onClick={copyAll}>
               {copied === -1 ? (
                 <>
                   <Check className="h-4 mr-2 text-green-600 w-4" />
-                  Copied All
+                  {t("Copied All")}
                 </>
               ) : (
                 <>
                   <Copy className="h-4 mr-2 w-4" />
-                  Copy All
+                  {t("Copy All")}
                 </>
               )}
             </Button>

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/components/language'
 import { LucideIcon } from 'lucide-react'
 
 interface InfoSectionProps {
@@ -7,6 +8,7 @@ interface InfoSectionProps {
 }
 
 export function InfoSection({ icon, title, fields }: InfoSectionProps) {
+  const { t } = useLanguage()
   const Icon = icon as LucideIcon
   return (
     <div className="space-y-3">
@@ -17,7 +19,7 @@ export function InfoSection({ icon, title, fields }: InfoSectionProps) {
       <div className="space-y-2">
         {fields.map((field) => (
           <div key={field.label}>
-            <div className="text-xs text-muted-foreground">{field.label}</div>
+            <div className="text-xs text-muted-foreground">{t(field.label)}</div>
             <div className="bg-secondary rounded p-2">
               <span className="text-sm">{field.value}</span>
             </div>

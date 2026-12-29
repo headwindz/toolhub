@@ -1,3 +1,4 @@
+import { chinese } from '@/constants/chinese'
 import { tools } from '@/constants/tools'
 
 // Common tasks and abbreviations that don't appear in tool names.
@@ -32,7 +33,7 @@ const aliases: Record<string, string> = {
 export function searchTools(query: string) {
   const words = query
     .toLowerCase()
-    .split(/[^a-z0-9]+/)
+    .split(/[^a-z0-9\p{Script=Han}]+/u)
     .filter(
       (word) =>
         word &&
@@ -52,6 +53,8 @@ export function searchTools(query: string) {
     )
   return tools.filter((tool) => {
     const text = [
+      chinese[tool.name],
+      chinese[tool.description],
       tool.name,
       tool.description,
       tool.category,
