@@ -9,7 +9,7 @@ permissions:
 jobs:
   package:
     runs-on: macos-latest
-    environment: desktop-signing
+    environment: ${{ endsWith(github.ref_name, '-unsigned') && 'desktop-unsigned' || 'desktop-signing' }}
     strategy:
       matrix:
         arch: [arm64, x64]
@@ -22,13 +22,19 @@ jobs:
         with:
           version: 12.26.0
       - name: Check release version
-        run: test "$GITHUB_REF_NAME" = "desktop-v$(node -p 'require("./package.json").version')"
+        run: test "${GITHUB_REF_NAME%-unsigned}" = "desktop-v$(node -p 'require("./package.json").version')"
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit
       - run: pnpm desktop:build
       - run: pnpm desktop:test
       - run: node scripts/stage-desktop.mjs
+      - name: Package without Developer ID
+        if: endsWith(github.ref_name, '-unsigned')
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: pnpm desktop:package --${{ matrix.arch }} -c.dmg.sign=false
       - name: Sign and notarize
+        if: "!endsWith(github.ref_name, '-unsigned')"
         env:
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
@@ -49,7 +55,7 @@ jobs:
           path: build/release/*-${{ matrix.arch }}.dmg
           if-no-files-found: error
 
-  draft:
+  release:
     needs: package
     runs-on: ubuntu-latest
     permissions:
@@ -59,7 +65,25 @@ jobs:
         with:
           pattern: installer-*
           merge-multiple: true
-      - name: Prepare draft for manual review
+      - name: Prepare signed draft for manual review
+        if: "!endsWith(github.ref_name, '-unsigned')"
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" ./*.dmg --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+
+      - name: Publish unsigned installers
+        if: endsWith(github.ref_name, '-unsigned')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s Toolhub-*-arm64.dmg
+          test -s Toolhub-*-x64.dmg
+          sha256sum ./*.dmg > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" ./*.dmg SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Toolhub ${GITHUB_REF_NAME#desktop-v} for macOS" --notes-file - <<'NOTES'
+          **Unsigned release.** These builds have no Apple Developer ID signature or notarization. macOS may block the app on first launch.
+
+          Choose **arm64** for Apple Silicon or **x64** for Intel. Open the DMG and drag Toolhub to Applications. Press **Option + Space** to open the launcher.
+
+          If you prefer to use Toolhub without installing an app, visit [toolhub.run](https://toolhub.run/).
+          NOTES

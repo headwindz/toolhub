@@ -844,7 +844,7 @@ body:has(.site-shell dialog[open]) {
     border-radius: 18px;
   }
 }
-@media (max-width: 490px) {
+@media (max-width: 540px) {
   .site-header .repository-link {
     display: none;
   }

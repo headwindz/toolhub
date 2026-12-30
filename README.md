@@ -99,7 +99,9 @@ Run web and desktop builds sequentially because both use `.next/`. Register new 
 
 ### Prepare a GitHub release
 
-Configure the GitHub environment `desktop-signing` with a Developer ID Application certificate in `CSC_LINK`, its password in `CSC_KEY_PASSWORD`, and the notarization secrets `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`.
+To publish without Apple credentials, push a tag matching `desktop-v<package.json version>-unsigned`. After both builds pass, the workflow publishes the Apple Silicon and Intel DMGs with SHA-256 checksums. These builds lack Developer ID signing and Apple notarization. macOS may block them on first launch.
+
+For a signed release, configure the GitHub environment `desktop-signing` with a Developer ID Application certificate in `CSC_LINK`, its password in `CSC_KEY_PASSWORD`, and the notarization secrets `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`.
 
 Pushing a tag matching `desktop-v<package.json version>` runs the [desktop release workflow](.github/workflows/desktop-release.yml). It signs and notarizes separate Apple Silicon and Intel installers and creates a draft after both builds pass. Before publishing, install each DMG on a matching Mac and check first launch offline, shortcut persistence after restart, window close and Quit.
 

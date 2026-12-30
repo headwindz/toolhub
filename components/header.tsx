@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/components/language'
-import { Check, ChevronDown, Globe, Moon, Palette, Search, Sun } from 'lucide-react'
+import { Check, ChevronDown, Download, Globe, Moon, Palette, Search, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
@@ -109,7 +109,7 @@ export function Header({ onSearch }: HeaderProps) {
         className="flex items-center gap-2 text-2xl font-bold tracking-tight"
       >
         <img className="shrink-0" src="/icon.svg" width="32" height="32" alt="" />
-        <span className={onSearch ? "max-[430px]:sr-only" : "max-[375px]:sr-only"}>Toolhub</span>
+        <span className={onSearch ? "max-[455px]:sr-only" : "max-[415px]:sr-only"}>Toolhub</span>
       </Link>
       {onSearch && (
         <Button
@@ -124,6 +124,7 @@ export function Header({ onSearch }: HeaderProps) {
         </Button>
       )}
       <div className="flex items-center gap-1">
+        {process.env.NEXT_PUBLIC_DESKTOP !== '1' && <MacDownloads />}
         <Button asChild variant="ghost" size="icon" className="repository-link">
           <a
             href="https://github.com/headwindz/toolhub"
@@ -173,7 +174,7 @@ function LanguageSwitcher() {
         className="language-switcher inline-flex cursor-pointer items-center gap-1.5 px-3 text-sm font-medium max-[340px]:gap-1 max-[340px]:px-2 max-[340px]:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
       >
         <Globe size={14} aria-hidden="true" />
-        {locale === 'zh-CN' ? '中文' : languages[locale]}
+        <span className="max-[375px]:sr-only">{locale === 'zh-CN' ? '中文' : languages[locale]}</span>
         <ChevronDown size={14} aria-hidden="true" />
       </Menu.Trigger>
       <Menu.Portal>
@@ -203,6 +204,74 @@ function LanguageSwitcher() {
               </Menu.RadioItem>
             ))}
           </Menu.RadioGroup>
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu.Root>
+  )
+}
+
+type Release = {
+  tag_name: string
+  prerelease: boolean
+  assets: { name: string; browser_download_url: string }[]
+}
+
+function MacDownloads() {
+  const { t } = useLanguage()
+  const [status, setStatus] = useState('Checking for downloads…')
+  const [unsigned, setUnsigned] = useState(false)
+  const [assets, setAssets] = useState<Release['assets']>([])
+
+  async function checkRelease(open: boolean) {
+    if (!open || assets.length) return
+    setStatus('Checking for downloads…')
+    try {
+      const response = await fetch('https://api.github.com/repos/headwindz/toolhub/releases')
+      if (!response.ok) throw new Error()
+      const releases: Release[] = await response.json()
+      const release = releases.find(r => !r.prerelease && r.tag_name.startsWith('desktop-v'))
+      setUnsigned(release?.tag_name.endsWith('-unsigned') ?? false)
+      setAssets(release?.assets.filter(asset => /-(arm64|x64)\.dmg$/.test(asset.name)) ?? [])
+      setStatus('No macOS release yet')
+    } catch {
+      setStatus('Check GitHub for downloads')
+    }
+  }
+
+  const itemClass = 'block rounded-lg px-3 py-2 outline-none data-[highlighted]:bg-accent'
+  return (
+    <Menu.Root onOpenChange={checkRelease}>
+      <Menu.Trigger asChild>
+        <Button variant="ghost" size="sm" aria-label={t("Download for macOS")}>
+          <Download aria-hidden />
+          <span className="hidden lg:inline">{t("Download for macOS")}</span>
+        </Button>
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content align="end" sideOffset={6} collisionPadding={8}
+          className="z-50 rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+          <Menu.Label className="px-3 py-2 font-semibold">Toolhub · macOS</Menu.Label>
+          {unsigned && assets.length > 0 && (
+            <p className="max-w-60 px-3 py-1 text-xs text-muted-foreground">
+              {t("Unsigned and unnotarized. macOS may block the app.")}
+            </p>
+          )}
+          {!assets.length && <div role="status" className="px-3 py-2 text-muted-foreground">{t(status)}</div>}
+          {['arm64', 'x64'].map(arch => {
+            const dmg = assets.find(asset => asset.name.endsWith(`-${arch}.dmg`))
+            return dmg && (
+              <Menu.Item key={arch} asChild>
+                <a className={itemClass} href={dmg.browser_download_url}>
+                  {arch === 'arm64' ? 'Apple Silicon' : 'Intel'} (.dmg)
+                </a>
+              </Menu.Item>
+            )
+          })}
+          <Menu.Item asChild>
+            <a className={itemClass} href="https://github.com/headwindz/toolhub/releases" target="_blank" rel="noopener noreferrer">
+              {t("View releases on GitHub")} ↗
+            </a>
+          </Menu.Item>
         </Menu.Content>
       </Menu.Portal>
     </Menu.Root>

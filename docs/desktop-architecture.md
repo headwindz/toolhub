@@ -69,7 +69,7 @@ When the user saves a replacement, Toolhub registers the new combination, writes
 1. **Export the interface.** `pnpm desktop:build` sets `NEXT_PUBLIC_DESKTOP=1` for the [Next.js build](../next.config.mjs). The [root layout](../app/layout.tsx) enables the desktop component and skips web analytics and service worker registration. The regular web build still generates its service worker.
 2. **Compile and check routes.** TypeScript emits the Electron code into `build/electron/`. The [route check](../scripts/check-desktop.mjs) reads tool links from `out/index.html`, verifies matching HTML and text files and writes the route list the main process accepts.
 3. **Stage the app.** The [staging script](../scripts/stage-desktop.mjs) recreates `build/desktop-stage/` with a minimal package manifest, compiled Electron files and the export excluding `sw.js`. A workspace boundary keeps the website’s dependencies out of the installer.
-4. **Package and release.** [Electron Builder](../electron-builder.yml) produces DMGs under `build/release/`. The [release workflow](../.github/workflows/desktop-release.yml) builds Apple Silicon and Intel packages separately, signs and notarizes them, then prepares a draft GitHub release for review.
+4. **Package and release.** [Electron Builder](../electron-builder.yml) produces DMGs under `build/release/`. The [release workflow](../.github/workflows/desktop-release.yml) builds Apple Silicon and Intel packages separately. Tags ending in `-unsigned` publish both DMGs with checksums and a warning. Standard release tags require signing and notarization and create a draft for review.
 
 ## When adding a tool
 
